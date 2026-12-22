@@ -1,7 +1,7 @@
-title: "ArchEHR-QA 2026 <i>(\"Archer\")</i>"
+title: "ArchEHR-QA 2027 <i>(\"Archer\")</i>"
 logo: /assets/img/logo.svg
-short_title: "ArchEHR-QA 2026: CL4Health @LREC Shared Task"
-description: <a href='https://bionlp.nlm.nih.gov/cl4health2026/'>CL4Health @LREC 2026 Shared Task</a> on grounded question answering (QA) from electronic health records (EHRs)
+short_title: "ArchEHR-QA 2027: BioNLP @ACL Shared Task"
+description: <a href='https://krobertslab.github.io/websites/bionlp2027/'>BioNLP @ACL 2027</a> Shared Task on Patient-Centered Grounded Question Answering from Electronic Health Records
 show_downloads: false
 remote_theme: pages-themes/minimal@v0.2.0
 url: https://archehr-qa.github.io/
@@ -24,3 +24,9 @@ defaults:
       site_title: "ArchEHR-QA 2025 <i>(pronounced \"Archer\")</i>:<br>Shared Task on Grounded Electronic Health Record Question Answering"
       short_title: "ArchEHR-QA 2025: BioNLP@ACL Shared Task"
       description: "<a href='https://aclweb.org/aclwiki/BioNLP_Workshop'>BioNLP @ACL 2025 Shared Task</a> on grounded question answering (QA) from electronic health records (EHRs)"
+  - scope:
+      path: "2026"
+    values:
+      site_title: "ArchEHR-QA 2026 <i>(\"Archer\")</i>"
+      short_title: "ArchEHR-QA 2026: CL4Health @LREC Shared Task"
+      description: <a href='https://bionlp.nlm.nih.gov/cl4health2026/'>CL4Health @LREC 2026 Shared Task</a> on grounded question answering (QA) from electronic health records (EHRs)

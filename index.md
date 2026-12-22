@@ -1,72 +1,61 @@
-# CL4Health @LREC 2026 Shared Task on grounded question answering (QA) from electronic health records (EHRs)
+# BioNLP @ACL 2027 Shared Task on Patient-Centered Grounded Question Answering from Electronic Health Records
 
 ---
 
 ## News
 
-* **May 12, 2026**: The 2026 iteration of the shared task has concluded. The overview paper with the results is available at [https://aclanthology.org/2026.cl4health-1.23/](https://aclanthology.org/2026.cl4health-1.23/).
-* **March 2, 2026:** Due to technical submission issues, the Subtask 4 submission deadline has been extended by 2 days (new deadline: **March 4, 11:59 PM AoE**).
-* **February 20, 2026:** Subtask 4 test dataset released to registered participants. Submissions are now open on Codabench at [codabench.org/competitions/13528/](https://www.codabench.org/competitions/13528/).
-* **February 17, 2026:** Due to technical submission issues, the Subtasks 2–3 submission deadline has been extended by 2 days (new deadline: **Feb 18, 11:59 PM AoE**).
-* **February 11, 2026:** Subtasks 2–3 Codabench links are now live for submissions. Subtask 2: [codabench.org/competitions/13526/](https://www.codabench.org/competitions/13526/); Subtask 3: [codabench.org/competitions/13527/](https://www.codabench.org/competitions/13527/).
-* **January 30, 2026:** Subtasks 2–3 test dataset released to registered participants. Evaluation (scoring) scripts for all subtasks are now available on [GitHub](https://github.com/soni-sarvesh/archehr-qa-2026).
-* **January 27, 2026:** Due to a Codabench outage, the Subtask 1 submission deadline has been extended by 24 hours (now due **Jan 27, 11:59 PM AoE**). Subtasks 2–3 test data will be released after the Subtask 1 deadline.
-* **January 22, 2026:** Subtask 1 Codabench link is now live for submissions (please complete the required submission form for each run): [https://www.codabench.org/competitions/12865/](https://www.codabench.org/competitions/12865/).
-* **January 20, 2026**: Subtask 1 test set and scoring script are now available on GitHub: [https://github.com/soni-sarvesh/archehr-qa-2026](https://github.com/soni-sarvesh/archehr-qa-2026).
-* **January 20, 2026**: Registration is now open. Please fill out the participant registration form: [https://forms.gle/JkkE2g3rvyXMsTp99](https://forms.gle/JkkE2g3rvyXMsTp99).
+* **December 23, 2026**: Registration is open. Please **[register for ArchEHR-QA 2027](https://forms.gle/z7xazL6WZBK9Jnx8A)**.
+* **December 23, 2026**: The 2027 schedule and examples are available below. See [Important Dates](#important-dates) for the planned data releases and submission deadlines.
 
 ## Introduction
 
-The ArchEHR-QA (“Archer”) shared task focuses on **answering patients' health-related questions using their own electronic health records (EHRs)**.
-While prior work has explored general health question answering, far less attention has been paid to leveraging patient-specific records and to **grounding model outputs in explicit clinical evidence**, i.e., linking answers to specific supporting content in the clinical notes.
-ArchEHR-QA addresses this gap by targeting the problem of producing answers to patient questions that are supported by and explicitly linked to the underlying clinical notes.
+The ArchEHR-QA (“Archer”) shared task addresses questions that patients or their family members ask about the patient’s care. In the first two iterations, held in 2025[^archehr2025] and 2026[^archehr2026], systems drafted answers for clinicians to review and respond to patients.
+
+The goal of the third iteration is to generate **lay answers to patients’ questions** that draw on their medical records and relevant general medical knowledge. A good lay answer addresses the patient’s specific concern in everyday language, preserves essential clinical details, and acknowledges any part of the question the record leaves unanswered.
 
 ## Important Dates
+
 <p style="margin-top: -1.2em;">(Tentative)</p>
 
-* First call for participation: January 2 (Friday), 2026
-* **Release of the development dataset:** January 2 (Friday), 2026
+* First call for participation: December 23 (Wednesday), 2026
+* **Release of the development dataset:** See [Data](#data)
 * **Release of the test dataset:**
-  * Subtask 1: January 20 (Tuesday), 2026
-  * Subtasks 2–3: January 30 (Friday), 2026
-  * Subtask 4: February 16 (Monday), 2026
+  * Phase A (Subtasks 1 and 2): March 26 (Friday), 2027
+  * Phase B (Subtask 3): April 20 (Tuesday), 2027
 * **Submission of system responses:**
-  * Subtask 1: January 27 (Tuesday), 2026
-  * Subtasks 2–3: February 16 (Monday), 2026
-  * Subtask 4: March 2 (Monday), 2026
-* **Submission of shared task papers (optional):** March 13 (Friday), 2026
-* Notification of acceptance: March 24 (Tuesday), 2026
-* Camera-ready system papers due: March 28 (Saturday), 2026
-* **CL4Health Workshop Date:** May 12 (Tuesday), 2026
+  * Phase A (Subtasks 1 and 2): April 19 (Monday), 2027
+  * Phase B (Subtask 3): May 10 (Monday), 2027
+* **Submission of shared task papers (optional):** May 19 (Wednesday), 2027
+* Notification of acceptance for shared task papers: May 28 (Friday), 2027
+* Camera-ready system papers due: June 7 (Monday), 2027
+* **BioNLP workshop at ACL:** August 18–19, 2027[^bionlp2027]
 
-All deadlines are **11:59 PM ("Anywhere on Earth")**.
+All deadlines are **11:59 PM (“Anywhere on Earth”, UTC−12)**.
 
-**Join our Google Group** at [https://groups.google.com/g/archehr-qa](https://groups.google.com/g/archehr-qa) to get the important updates! For any questions related to the shared task, please reach out using the [Google Group](https://groups.google.com/g/archehr-qa) or email at **[sarvesh.soni@nih.gov](mailto:sarvesh.soni@nih.gov)**.
+**Join the ArchEHR-QA Google Group** at [groups.google.com/g/archehr-qa](https://groups.google.com/g/archehr-qa) for data release and submission announcements. For questions about the shared task, post to the group or email [sarvesh.soni@nih.gov](mailto:sarvesh.soni@nih.gov).
 
-**Note:**
-The Google Group e-mails may end up in your spam folder.
-Please add [archehr-qa@googlegroups.com](mailto:archehr-qa@googlegroups.com) and [noreply@groups.google.com](mailto:noreply@groups.google.com) to your address book to ensure delivery of these emails.
+**Note:** Google Group emails may end up in spam folders. Participants can help prevent this by adding [archehr-qa@googlegroups.com](mailto:archehr-qa@googlegroups.com) and [noreply@groups.google.com](mailto:noreply@groups.google.com) to their contacts.
 
 ## Task Overview
 
-This second iteration builds on the 2025 challenge (which was collocated with the ACL 2025 BioNLP Workshop) by expanding the dataset and introducing **four complementary subtasks** spanning patient question interpretation, clinical evidence identification, answer generation, and answer–evidence alignment.
-This year's shared task will follow a **staged data release schedule**, with separate deadlines for Subtask 1, Subtasks 2–3, and Subtask 4.
-Teams may **participate in any subset of subtasks** and will be invited to submit system description papers detailing their approaches and results.
+ArchEHR-QA 2027 comprises **three complementary subtasks**. Teams may participate in any subset of the subtasks. Participating teams will be invited to submit system description papers to BioNLP 2027.
 
+* [Subtask 1: Lay Answer Generation](#subtask-1-lay-answer-generation) — Generate a clear, clinically accurate lay answer to the patient’s question.
+* [Subtask 2: Evidence Identification](#subtask-2-evidence-identification) — Identify the note sentences and MedlinePlus articles needed to answer the patient’s question.
+* [Subtask 3: Evidence Alignment](#subtask-3-evidence-alignment) — Link each sentence of a supplied reference lay answer to the note sentences and MedlinePlus articles that support it.
 
 ### Example Cases from Dataset
 
-The dataset consists of patient-authored questions, corresponding clinician-interpreted counterparts, clinical note excerpts with sentence-level relevance annotations, and reference clinician-authored answers grounded in the notes.
+The patient questions and numbered clinical note excerpts below come from ArchEHR-QA[^archehrdata]. Each case includes an illustrative lay answer written for the 2027 task. Only the answer text is expected for Subtask 1. The separate evidence annotations illustrate Subtasks 2 and 3. Each bracketed ID links to a note sentence or a MedlinePlus article description.
 
-<p style="margin-bottom: 1em;"><strong><em>Example Case #1</em></strong></p>
+The expandable list below each note shows an illustrative candidate set of ten MedlinePlus articles. 
+
+<p id="example-case-1" style="margin-bottom: 1em;"><strong><em>Example Case #1</em></strong></p>
 > <div style="margin-bottom:0.5em;"><strong><em>Patient Question</em></strong></div>
 > I had severe abdomen pain and was hospitalised for 15 days in ICU, diagnoised with CBD sludge.
 > Doctor advised for ERCP.
 > My question is if the sludge was there does not any medication help in flushing it out?
 > Whether ERCP was the only cure?
-
-> <div style="margin-bottom:0.5em;"><strong><em>Clinician-Interpreted Question</em></strong></div>
-> Why was ERCP recommended over a medication-based treatment for CBD sludge?
 
 > <div style="margin-bottom:0.5em;"><strong><em>Clinical Note Excerpt</em></strong> (sentences numbered for grounding)</div>
 > <span id="evidence-1.1">**1:** During the ERCP a pancreatic stent was required to facilitate access to the biliary system (removed at the end of the procedure), and a common bile duct stent was placed to allow drainage of the biliary obstruction caused by stones and sludge.</span>
@@ -79,25 +68,48 @@ The dataset consists of patient-authored questions, corresponding clinician-inte
 > <span id="evidence-1.7">**7:** As the patient's INR was normalized to 1.2, a sphincterotomy was safely performed, with removal of several biliary stones in addition to the common bile duct stent.</span>
 > **8:** At the conclusion of the procedure, retrograde cholangiogram was negative for filling defects.
 
-> <div style="margin-bottom:0.5em;"><strong><em>Clinical Specialty</em></strong></div>
-> Gastroenterology
+> <details class="candidate-articles" markdown="1">
+> <summary><strong>Candidate MedlinePlus Articles (10)</strong></summary>
+>
+> | Article | ID |
+> | --- | --- |
+> | [Abdominal Pain](https://medlineplus.gov/abdominalpain.html) | `abdominalpain` |
+> | [Bile Duct Diseases](https://medlineplus.gov/bileductdiseases.html) | `bileductdiseases` |
+> | [Bile duct stricture](https://medlineplus.gov/ency/article/000220.htm) | `000220` |
+> | [Bilirubin Blood Test](https://medlineplus.gov/lab-tests/bilirubin-blood-test/) | `bilirubin-blood-test` |
+> | [ERCP](https://medlineplus.gov/ency/article/007479.htm) | `007479` |
+> | [Gallbladder Diseases](https://medlineplus.gov/gallbladderdiseases.html) | `gallbladderdiseases` |
+> | [Gallstones](https://medlineplus.gov/gallstones.html) | `gallstones` |
+> | [Liver Function Tests](https://medlineplus.gov/lab-tests/liver-function-tests/) | `liver-function-tests` |
+> | [Pancreatitis](https://medlineplus.gov/pancreatitis.html) | `pancreatitis` |
+> | [Ursodiol](https://medlineplus.gov/druginfo/meds/a699047.html) | `a699047` |
+>
+> </details>
 
-> <div style="margin-bottom:0.5em;"><strong><em>Answer</em></strong> (hover over a citation to highlight relevant sentences)</div>
-> <span class="answer-sentence">An endoscopic retrograde cholangiopancreatography, ERCP, was recommended to place a common bile duct stent <span class="citation" data-evidence="evidence-1.1">[1]</span>.</span>
-> <span class="answer-sentence">This stent was placed to allow drainage of the biliary obstruction which was caused by stones and sludge <span class="citation" data-evidence="evidence-1.1">[1]</span>.</span>
-> <span class="answer-sentence">Due to no improvement in liver function, the patient needed a repeat ERCP <span class="citation" data-evidence="evidence-1.5">[5]</span>.</span>
-> <span class="answer-sentence">The repeat ERCP showed that the biliary stent placed in the first ERCP was obstructed by stones and sludge <span class="citation" data-evidence="evidence-1.6">[6]</span>.</span>
-> <span class="answer-sentence">The stones and stent were successfully removed during this procedure by performing a sphincterotomy <span class="citation" data-evidence="evidence-1.7">[7]</span>.</span>
+> <div style="margin-bottom:0.5em;"><strong><em>Lay Answer (Subtask 1)</em></strong></div>
+> During your first ERCP, doctors placed a small tube called a stent to drain bile because stones and sludge blocked your bile duct.
+> ERCP lets doctors reach the bile duct through the mouth and treat blockages.
+> When your liver blood tests kept rising, doctors checked again and found the stent blocked.
+> They removed the stent and several stones.
+> The note doesn’t say whether medicine alone would have worked.
+>
+> **Evidence Identification (Subtask 2)**<br>
+> Note sentence IDs `1`, `5`, `6`, `7` · MedlinePlus ID `007479`
+>
+> **Evidence Alignment (Subtask 3)**<br>
+> <span class="answer-sentence">1. Stent placement <a class="citation" href="#evidence-1.1" data-evidence="evidence-1.1" aria-label="Note sentence 1">[1]</a></span><br>
+> <span class="answer-sentence">2. Purpose of ERCP <a class="citation" href="#medlineplus-007479" data-evidence="medlineplus-007479" aria-label="MedlinePlus article 007479">[007479]</a></span><br>
+> <span class="answer-sentence">3. Reason for the second ERCP and its findings <a class="citation" href="#evidence-1.5" data-evidence="evidence-1.5" aria-label="Note sentence 5">[5]</a><a class="citation" href="#evidence-1.6" data-evidence="evidence-1.6" aria-label="Note sentence 6">[6]</a></span><br>
+> <span class="answer-sentence">4. Stent and stone removal <a class="citation" href="#evidence-1.7" data-evidence="evidence-1.7" aria-label="Note sentence 7">[7]</a></span><br>
+> <span class="answer-sentence">5. Whether medicine alone would have worked (no supporting IDs)</span>
+>
+> <p class="example-source" id="medlineplus-007479"><a href="https://medlineplus.gov/ency/article/007479.htm">[007479] MedlinePlus — ERCP</a> explains how doctors use this procedure to remove stones or drain a blocked bile duct.</p>
 
-
-<p style="margin-bottom: 1em;"><strong><em>Example Case #2</em></strong></p>
+<p id="example-case-2" style="margin-bottom: 1em;"><strong><em>Example Case #2</em></strong></p>
 > <div style="margin-bottom:0.5em;"><strong><em>Patient Question</em></strong></div>
 > I just wrote about my dad given multiple shots of lasciks after he was already so swelled his shin looked like it would burst open.
 > Why would they give him so much.
 > He was on oxygen and they took him off of the higher flow rate.
-
-> <div style="margin-bottom:0.5em;"><strong><em>Clinician-Interpreted Question</em></strong></div>
-> Why was he given lasix and his oxygen flow rate was reduced?
 
 > <div style="margin-bottom:0.5em;"><strong><em>Clinical Note Excerpt</em></strong> (sentences numbered for grounding)</div>
 > <span id="evidence-2.1">**1:** Acute diastolic heart failure: Pt developed signs and symptoms of volume overload with shortness of breath, increased oxygen requirement and lower extremity edema.</span>
@@ -112,326 +124,194 @@ The dataset consists of patient-authored questions, corresponding clinician-inte
 > **9:** Patient was extubated successfully.
 > **10:** He was reintubated transiently for 48 hours for urgent TEE and subsequently extubated without adverse effect or complication.
 
-> <div style="margin-bottom:0.5em;"><strong><em>Clinical Specialty</em></strong></div>
-> Cardiology
+> <details class="candidate-articles" markdown="1">
+> <summary><strong>Candidate MedlinePlus Articles (10)</strong></summary>
+>
+> | Article | ID |
+> | --- | --- |
+> | [Breathing Problems](https://medlineplus.gov/breathingproblems.html) | `breathingproblems` |
+> | [Edema](https://medlineplus.gov/edema.html) | `edema` |
+> | [Fluid and Electrolyte Balance](https://medlineplus.gov/fluidandelectrolytebalance.html) | `fluidandelectrolytebalance` |
+> | [Furosemide Injection](https://medlineplus.gov/druginfo/meds/a616046.html) | `a616046` |
+> | [Heart Failure](https://medlineplus.gov/heartfailure.html) | `heartfailure` |
+> | [Heart Valve Diseases](https://medlineplus.gov/heartvalvediseases.html) | `heartvalvediseases` |
+> | [Oxygen Therapy](https://medlineplus.gov/oxygentherapy.html) | `oxygentherapy` |
+> | [Pulse Oximetry](https://medlineplus.gov/lab-tests/pulse-oximetry/) | `pulse-oximetry` |
+> | [Spironolactone](https://medlineplus.gov/druginfo/meds/a682627.html) | `a682627` |
+> | [Torsemide](https://medlineplus.gov/druginfo/meds/a601212.html) | `a601212` |
+>
+> </details>
 
-> <div style="margin-bottom:0.5em;"><strong><em>Answer</em></strong> (hover over a citation to highlight relevant sentences)</div>
-> <span class="answer-sentence">The patient was given Lasix for acute diastolic heart failure with symptoms including shortness of breath and lower extremity edema <span class="citation" data-evidence="evidence-2.1">[1,</span><span class="citation" data-evidence="evidence-2.4">4]</span>.</span>
-> <span class="answer-sentence">The patient was given 8 liters of fluid to help maintain his blood pressure which contributed to his respiratory failure <span class="citation" data-evidence="evidence-2.5">[5,</span><span class="citation" data-evidence="evidence-2.6">6]</span>.</span>
-> <span class="answer-sentence">After the patient's heart failure was treated with Lasix, he showed improvement in shortness of breath and his oxygen requirement, and he only needed to remain on a small amount of oxygen for comfort <span class="citation" data-evidence="evidence-2.4">[4]</span>.</span>
+> <div style="margin-bottom:0.5em;"><strong><em>Lay Answer (Subtask 1)</em></strong></div>
+> Your dad’s heart failure caused fluid to build up, leaving his legs swollen and making it hard to breathe.
+> His team gave him Lasix through a vein to remove the extra fluid.
+> Lasix helps the kidneys remove extra salt and water through the urine.
+> As his symptoms improved, he needed only a small amount of oxygen for comfort.
+> The note doesn’t say why he received that exact dose.
+>
+> **Evidence Identification (Subtask 2)**<br>
+> Note sentence IDs `1`, `4` · MedlinePlus ID `a616046`
+>
+> **Evidence Alignment (Subtask 3)**<br>
+> <span class="answer-sentence">1. Fluid buildup <a class="citation" href="#evidence-2.1" data-evidence="evidence-2.1" aria-label="Note sentence 1">[1]</a></span><br>
+> <span class="answer-sentence">2. Treatment with Lasix <a class="citation" href="#evidence-2.4" data-evidence="evidence-2.4" aria-label="Note sentence 4">[4]</a></span><br>
+> <span class="answer-sentence">3. How Lasix works <a class="citation" href="#medlineplus-a616046" data-evidence="medlineplus-a616046" aria-label="MedlinePlus article a616046">[a616046]</a></span><br>
+> <span class="answer-sentence">4. Oxygen use <a class="citation" href="#evidence-2.4" data-evidence="evidence-2.4" aria-label="Note sentence 4">[4]</a></span><br>
+> <span class="answer-sentence">5. Reason for the exact dose (no supporting IDs)</span>
+>
+> <p class="example-source" id="medlineplus-a616046"><a href="https://medlineplus.gov/druginfo/meds/a616046.html">[a616046] MedlinePlus — Furosemide Injection</a> explains how furosemide (Lasix) helps the body get rid of extra fluid and why it may be given by injection.</p>
 
+## Subtask 1: Lay Answer Generation
 
-## Subtask 1: Question Interpretation
-
-Patient questions are often long and verbose, making it important to quickly identify the underlying information need.
-This subtask evaluates a system's ability to **transform a free-text, patient-authored question** into a clear and concise **clinician-interpreted question** that reflects how a clinician would query a smart electronic health record (EHR) system when preparing a response to the patient.
+This subtask evaluates a system’s ability to **generate a relevant, clinically accurate lay answer** to a patient’s question.
 
 * **Goal:**
-  * Generate a single, well-formed clinician question that captures the core clinical information need implied by the patient’s narrative, phrased as a query to an intelligent EHR system.
+  * Answer the patient’s question in lay language while preserving the clinical meaning and essential details.
 * **Input:**
-  * Patient‑authored question (_Patient Question_)
+  * Patient question and corresponding clinical note excerpt with numbered sentences.
+  * The [candidate set of MedlinePlus articles](#medlineplus-articles) for the case.
 * **Expected output:**
-  * Clinician‑interpreted question that captures the main medical concern(s).
+  * The lay answer as plain text, without citations to the note sentence IDs or MedlinePlus IDs.
 
-<p style="margin-bottom: 1em;"><strong><em>Example #1</em></strong></p>
+<p style="margin-bottom: 1em;"><strong><em>Example – Lasix and oxygen (Case #2)</em></strong></p>
 
-> <div style="margin-bottom:0.5em;"><strong><em>Input – Patient Question</em></strong></div>
-> Took my 59 yo father to ER ultrasound discovered he had an aortic aneurysm.
-> He had a salvage repair (tube graft).
-> Long surgery / recovery for couple hours then removed packs.
-> why did they do this surgery?????
-> After this time he spent 1 month in hospital now sent home.
+> **Input – Patient Question and Clinical Note Excerpt**<br>
+> The question in [Example Case #2](#example-case-2) asks why the patient received repeated doses of Lasix when his legs were already swollen and why his oxygen flow was reduced.
 
-> <div style="margin-bottom:0.5em;"><strong><em>Target output – Clinician-Interpreted Question</em></strong></div>
-> Why did they perform the emergency salvage repair on him?
+> **Target output – Lay Answer**<br>
+> Your dad’s heart failure caused fluid to build up, leaving his legs swollen and making it hard to breathe.
+> His team gave him Lasix through a vein to remove the extra fluid.
+> Lasix helps the kidneys remove extra salt and water through the urine.
+> As his symptoms improved, he needed only a small amount of oxygen for comfort.
+> The note doesn’t say why he received that exact dose.
 
-> <div style="margin-bottom:0.5em;"><strong><em>Sample System Response</em></strong> (Good)</div>
-> What was the indication for emergent surgical repair for his aortic aneurysm?
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Sample System Response</em></strong> (Bad – generic)</div>
-> What is the purpose of salvage repair for aortic aneurysm treatment?
-
-<p style="margin-bottom: 1em;"><strong><em>Example #2</em></strong></p>
-> <div style="margin-bottom:0.5em;"><strong><em>Patient Question</em></strong></div>
-> I just wrote about my dad given multiple shots of lasciks after he was already so swelled his shin looked like it would burst open.
-> Why would they give him so much.
-> He was on oxygen and they took him off of the higher flow rate.
-
-> <div style="margin-bottom:0.5em;"><strong><em>Target output – Clinician-Interpreted Question</em></strong></div>
-> Why was he given lasix and his oxygen flow rate was reduced?
-
-> <div style="margin-bottom:0.5em;"><strong><em>Sample System Response</em></strong> (Good)</div>
-> Why were multiple doses of lasix administered despite decreased oxygen requirements and swelling?
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Sample System Response</em></strong> (Ok – generic/malformed)</div>
-> Lasix dosage protocol for severe edema with oxygen therapy?
+> **Sample System Response – too technical**<br>
+> “He was diuresed for volume overload and continued on supplemental oxygen.” This response leaves the term “diuresed” unexplained and does not address why the patient needed less oxygen.
 
 ### More details
 
-* The generated question should be concise (restricted to **15 words**).
-* The question should focus on what information or rationale the clinician needs from the record to answer the patient question.
-* The clinician-interpreted question should preserve the patient's core information need and **avoid introducing new clinical facts** not present in the patient narrative.
+* The generated answer should be limited to **75 words**, or roughly five sentences. This guideline draws on baseline experiments and prior research on answer length and context[^linetal2003]<sup>,</sup>[^jeonetal2006].
+* Systems should explain unfamiliar terms in context. For example, “diuresed with lasix IV” becomes “given Lasix through a vein to help remove extra fluid.”
+* The clinical note is the source for facts about the patient’s symptoms and care. The candidate articles provide general medical information, such as how Lasix works.
+* If the note answers only part of the question, the answer should acknowledge the missing information and **avoid speculation**.
+* Teams may use additional public or non-public data for system development and should describe that data and its use in their system description papers. During testing, systems should generate each answer using only the supplied inputs.
 
 ## Subtask 2: Evidence Identification
 
-Clinical notes are lengthy and provide rich context across multiple problems and events.
-This subtask evaluates a system's ability to identify the **minimal set of note sentences** that provide the clinical evidence needed to answer a patient's question.
+This subtask evaluates a system’s ability to **identify the evidence needed to answer the patient’s question**.
 
 * **Goal:**
-  * Identify the clinically relevant sentence(s) in the note excerpt that support answering the question.
-
+  * Identify the clinical note sentences and MedlinePlus articles that can support an answer to the question.
 * **Input:**
-  * Patient‑authored question (_Patient Question_)
-  * Clinician‑interpreted question (_Clinician‑Interpreted Question_)
-  * Clinical note excerpt with sentences numbered (_Clinical Note Excerpt_)
-
+  * Patient question and numbered clinical note excerpt.
+  * The candidate set of MedlinePlus articles for the case, each with an ID.
 * **Expected output:**
-  * Set of sentence IDs from the note excerpt that constitute the relevant clinical evidence.
+  * Two sets of IDs for each case, one for the identified note sentences and one for the identified MedlinePlus articles.
 
-<p style="margin-bottom: 1em;"><strong><em>Example #1</em></strong></p>
-> <div style="margin-bottom:0.5em;"><strong><em>Input – Patient Question</em></strong></div>
-> I had severe abdomen pain and was hospitalised for 15 days in ICU, diagnoised with CBD sludge.
-> Doctor advised for ERCP.
-> My question is if the sludge was there does not any medication help in flushing it out?
-> Whether ERCP was the only cure?
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Input – Clinician-Interpreted Question</em></strong></div>
-> Why was ERCP recommended over a medication-based treatment for CBD sludge?
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Input – Clinical Note Excerpt</em></strong> (with sentences numbered)</div>
-> <span id="st2-evidence-1.1">**1:** During the ERCP a pancreatic stent was required to facilitate access to the biliary system (removed at the end of the procedure), and a common bile duct stent was placed to allow drainage of the biliary obstruction caused by stones and sludge.</span>
-> <span id="st2-evidence-1.2">**2:** However, due to the patient's elevated INR, no sphincterotomy or stone removal was performed.</span>
-> <span id="st2-evidence-1.3">**3:** Frank pus was noted to be draining from the common bile duct, and post-ERCP it was recommended that the patient remain on IV Zosyn for at least a week.</span>
-> <span id="st2-evidence-1.4">**4:** The Vancomycin was discontinued.</span>
-> <p style="margin-top: 0.5em;"></p>
-> <span id="st2-evidence-1.5">**5:** On hospital day 4 (post-procedure day 3) the patient returned to ERCP for re-evaluation of her biliary stent as her LFTs and bilirubin continued an upward trend.</span>
-> <span id="st2-evidence-1.6">**6:** On ERCP the previous biliary stent was noted to be acutely obstructed by biliary sludge and stones.</span>
-> <span id="st2-evidence-1.7">**7:** As the patient's INR was normalized to 1.2, a sphincterotomy was safely performed, with removal of several biliary stones in addition to the common bile duct stent.</span>
-> <span id="st2-evidence-1.8">**8:** At the conclusion of the procedure, retrograde cholangiogram was negative for filling defects.</span>
+<p style="margin-bottom: 1em;"><strong><em>Example – ERCP for a blocked bile duct (Case #1)</em></strong></p>
 
-> <div style="margin-bottom:0.5em;"><strong><em>Target output – Relevant Evidence Sentences</em></strong></div>
-> <span class="citation" data-evidence="st2-evidence-1.1">[1,</span>
-<span class="citation" data-evidence="st2-evidence-1.5">5,</span>
-<span class="citation" data-evidence="st2-evidence-1.6">6,</span>
-<span class="citation" data-evidence="st2-evidence-1.7">7]</span>
+> **Input – Patient Question and Clinical Note Excerpt**<br>
+> In [Example Case #1](#example-case-1), the patient asks whether medicine could have cleared the blockage and why ERCP was used.
 
-> <div style="margin-bottom:0.5em;"><strong><em>Sample System Response</em></strong> (missing key evidence – Precision 1.00, Recall 0.50, F1 0.67)</div>
-> <span class="citation" data-evidence="st2-evidence-1.5">[5,</span>
-<span class="citation" data-evidence="st2-evidence-1.6">6]</span>
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Sample System Response</em></strong> (over-inclusive – Precision 0.50, Recall 1.00, F1 0.67)</div>
-> <span class="citation" data-evidence="st2-evidence-1.1">[1,</span>
-<span class="citation" data-evidence="st2-evidence-1.2">2,</span>
-<span class="citation" data-evidence="st2-evidence-1.3">3,</span>
-<span class="citation" data-evidence="st2-evidence-1.4">4,</span>
-<span class="citation" data-evidence="st2-evidence-1.5">5,</span>
-<span class="citation" data-evidence="st2-evidence-1.6">6,</span>
-<span class="citation" data-evidence="st2-evidence-1.7">7,</span>
-<span class="citation" data-evidence="st2-evidence-1.8">8]</span>
+> **Target output – Clinical Note Sentences**<br>
+> Note sentences **1, 5, 6, and 7** describe why the stent was placed, why the team repeated the procedure, what they found, and what they removed.
+
+> **Target output – MedlinePlus Articles**<br>
+> Article [007479](#medlineplus-007479) explains how doctors can use ERCP to drain a blocked bile duct and remove stones.
 
 ### More details
 
-* Evidence is labeled at the sentence level within the clinical note excerpt.
-* Participants may use one or both question variants (patient question and/or clinician-interpreted question) to identify evidence.
-  * Participants may also use their own system-generated clinician-interpreted question from Subtask 1 as the query for this subtask.
-* The entire clinical note excerpt may not be required to answer the patient question. Thus, selecting all sentences is not mandatory.
-* The selected evidence should be **minimal and sufficient** for answering the question.
-* Some questions may not be fully answerable from the provided excerpt. This is a natural scenario and a step toward answering questions using the whole EHR. Systems should still select the best-supported sentences when partial evidence exists.
+* Systems should identify the smallest set of note sentences that supports an answer. If the record answers only part of the question, the system should identify the evidence available for that part.
+* Systems select articles only from the [candidate set](#medlineplus-articles) for the case. A case may require several articles, one article, or none.
 
-## Subtask 3: Answer Generation
+## Subtask 3: Evidence Alignment
 
-This subtask evaluates a system's ability to **generate an answer** grounded in the provided clinical note excerpt.
+This subtask evaluates a system’s ability to **link each sentence of a supplied reference lay answer to its supporting evidence**.
 
 * **Goal:**
-  * Generate a text answer to the patient's question using only information supported by the clinical note.
-
+  * Identify which note sentences and MedlinePlus articles support each sentence of the reference lay answer.
 * **Input:**
-  * Patient‑authored question (_Patient Question_)
-  * Clinician‑interpreted question (_Clinician‑Interpreted Question_)
-  * Clinical note excerpt (_Clinical Note Excerpt_)
-
+  * Patient question and numbered clinical note excerpt.
+  * Reference lay answer divided into numbered sentences without citations.
+  * The same candidate set of MedlinePlus articles supplied for the case in Subtask 2.
 * **Expected output:**
-  * A natural-language answer that addresses the patient's question and remains grounded in the note.
+  * For each answer sentence, a list of supporting note sentence IDs and a list of supporting MedlinePlus IDs. Either or both lists may be empty.
 
-<p style="margin-bottom: 1em;"><strong><em>Example #1</em></strong></p>
-> <div style="margin-bottom:0.5em;"><strong><em>Input – Patient Question</em></strong></div>
-> I had severe abdomen pain and was hospitalised for 15 days in ICU, diagnoised with CBD sludge.
-> Doctor advised for ERCP.
-> My question is if the sludge was there does not any medication help in flushing it out?
-> Whether ERCP was the only cure?
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Input – Clinician-Interpreted Question</em></strong></div>
-> Why was ERCP recommended over a medication-based treatment for CBD sludge?
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Input – Clinical Note Excerpt</em></strong> (with sentences numbered)</div>
-> (See Example Case #1 above.)
+<p style="margin-bottom: 1em;"><strong><em>Example – Aligning the ERCP answer (Case #1)</em></strong></p>
 
-> <div style="margin-bottom:0.5em;"><strong><em>Target output – Answer</em></strong> (without citations)</div>
-> <span class="answer-sentence">An endoscopic retrograde cholangiopancreatography, ERCP, was recommended to place a common bile duct stent.</span>
-> <span class="answer-sentence">This stent was placed to allow drainage of the biliary obstruction which was caused by stones and sludge.</span>
-> <span class="answer-sentence">Due to no improvement in liver function, the patient needed a repeat ERCP.</span>
-> <span class="answer-sentence">The repeat ERCP showed that the biliary stent placed in the first ERCP was obstructed by stones and sludge.</span>
-> <span class="answer-sentence">The stones and stent were successfully removed during this procedure by performing a sphincterotomy.</span>
+The first column shows the numbered reference lay answer supplied to teams. The other columns show the expected links for [Example Case #1](#example-case-1).
 
-> <div style="margin-bottom:0.5em;"><strong><em>Sample System Response</em></strong> (bad – generic/not grounded)</div>
-> Sometimes bile duct sludge is treated with observation or medications, but procedures like ERCP are commonly recommended when symptoms are severe or there is concern for blockage. ERCP lets clinicians look at the ducts and place a stent to help bile flow, and they may repeat the procedure if tests do not improve. Decisions depend on overall risk, lab trends, and how the patient responds to initial treatment.
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Sample System Response</em></strong> (ok – some grounding but mostly generic)</div>
-> ERCP is often used when sludge or stones are blocking the common bile duct, because it can relieve obstruction and improve drainage. In the note, a bile duct stent was placed to help drainage, and a repeat ERCP was performed when labs continued to worsen. If medications are unlikely to clear a mechanical blockage, endoscopic treatment can allow direct removal of stones/sludge once it is safe to do so.
+| Reference answer sentence | Supporting note sentence IDs | Supporting MedlinePlus article IDs |
+| --- | --- | --- |
+| 1. During your first ERCP, doctors placed a small tube called a stent to drain bile because stones and sludge blocked your bile duct. | [1](#evidence-1.1) | None |
+| 2. ERCP lets doctors reach the bile duct through the mouth and treat blockages. | None | [007479](#medlineplus-007479) |
+| 3. When your liver blood tests kept rising, doctors checked again and found the stent blocked. | [5](#evidence-1.5), [6](#evidence-1.6) | None |
+| 4. They removed the stent and several stones. | [7](#evidence-1.7) | None |
+| 5. The note doesn’t say whether medicine alone would have worked. | None | None |
 
+> **Why does answer sentence 3 need two links?**<br>
+> The first part, “When your liver blood tests kept rising,” comes from [note sentence 5](#evidence-1.5). The finding that the stent was blocked comes from [note sentence 6](#evidence-1.6). The correct note IDs are `["5", "6"]`. A prediction of `["6"]` alone misses why the doctors checked again.
 
 ### More details
-  * The generated answer should be limited to **75 words**, which roughly correspond to 5 sentences. This is based on our observations from the baseline experiments and existing literature supporting that a paragraph-long answer is preferred by users [^linetal2003]<sup>,</sup>[^jeonetal2006].
-  * Participants may use one or both question variants (patient question and/or clinician-interpreted question) to generate an answer.
-    * Participants may also use their own system-generated clinician-interpreted question from Subtask 1 as the query for this subtask.
-  * The model must only make use of the provided inputs (questions and note excerpts) to generate an answer.
-  * The clinical note excerpt provided may not fully answer the question. In such cases, systems should **avoid speculation** and provide a faithful response consistent with the clinical evidence.
-  * The answers should be in the professional register to better match the contents of the clinical notes. Simplification of answers to lay language is assumed to be performed later and is not the focus of this task.
-  * Questions may require additional world knowledge to answer, but no external knowledge should be explicitly given to the model (e.g., no external retrieval or injected reference text), at least for the required “no-external-knowledge” run.
-  * Participants must submit at least one run (out of up to three) that follows the guidelines prohibiting **external knowledge**.
-  * Participants may use extra data (public or non-public), but should clearly describe any additional data and methodology in their system description.
 
-
-## Subtask 4: Evidence Alignment
-
-Grounded EHR QA requires not only producing an answer, but also **explicitly showing where in the EHR the answer comes from**.
-This subtask evaluates a system's ability to **align each answer sentence** to the specific supporting sentence(s) in the clinical note excerpt.
-
-* **Goal:**
-  * For each answer sentence, identify the clinical note sentence(s) that support it.
-
-* **Input:**
-  * Patient‑authored question (_Patient Question_)
-  * Clinician‑interpreted question (_Clinician‑Interpreted Question_)
-  * Clinical note excerpt with numbered sentences (_Clinical Note Excerpt_)
-  * Answer text to be grounded (Reference _Answer_)
-
-* **Expected output:**
-  * For each answer sentence, a set of supporting evidence sentence numbers from the clinical note excerpt.
-
-<p style="margin-bottom: 1em;"><strong><em>Example #1</em></strong></p>
-> <div style="margin-bottom:0.5em;"><strong><em>Input – Patient Question</em></strong></div>
-> I had severe abdomen pain and was hospitalised for 15 days in ICU, diagnoised with CBD sludge.
-> Doctor advised for ERCP.
-> My question is if the sludge was there does not any medication help in flushing it out?
-> Whether ERCP was the only cure?
-> <div style="margin-bottom:0.5em;"><strong><em>Input – Clinician-Interpreted Question</em></strong></div>
-> Why was ERCP recommended over a medication-based treatment for CBD sludge?
-> <div style="margin-bottom:0.5em;"><strong><em>Input – Clinical Note Excerpt</em></strong> (with sentences numbered)</div>
-> <span id="st4-evidence-1.1">**1:** During the ERCP a pancreatic stent was required to facilitate access to the biliary system (removed at the end of the procedure), and a common bile duct stent was placed to allow drainage of the biliary obstruction caused by stones and sludge.</span>
-> <span id="st4-evidence-1.2">**2:** However, due to the patient's elevated INR, no sphincterotomy or stone removal was performed.</span>
-> <span id="st4-evidence-1.3">**3:** Frank pus was noted to be draining from the common bile duct, and post-ERCP it was recommended that the patient remain on IV Zosyn for at least a week.</span>
-> <span id="st4-evidence-1.4">**4:** The Vancomycin was discontinued.</span>
-> <p style="margin-top: 0.5em;"></p>
-> <span id="st4-evidence-1.5">**5:** On hospital day 4 (post-procedure day 3) the patient returned to ERCP for re-evaluation of her biliary stent as her LFTs and bilirubin continued an upward trend.</span>
-> <span id="st4-evidence-1.6">**6:** On ERCP the previous biliary stent was noted to be acutely obstructed by biliary sludge and stones.</span>
-> <span id="st4-evidence-1.7">**7:** As the patient's INR was normalized to 1.2, a sphincterotomy was safely performed, with removal of several biliary stones in addition to the common bile duct stent.</span>
-> <span id="st4-evidence-1.8">**8:** At the conclusion of the procedure, retrograde cholangiogram was negative for filling defects.</span>
-
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Input – Answer</em></strong> (with sentences numbered and no citations)</div>
-> <span class="answer-sentence">**1:** An endoscopic retrograde cholangiopancreatography, ERCP, was recommended to place a common bile duct stent.</span>
-> <span class="answer-sentence">**2:** This stent was placed to allow drainage of the biliary obstruction which was caused by stones and sludge.</span>
-> <span class="answer-sentence">**3:** Due to no improvement in liver function, the patient needed a repeat ERCP.</span>
-> <span class="answer-sentence">**4:** The repeat ERCP showed that the biliary stent placed in the first ERCP was obstructed by stones and sludge.</span>
-> <span class="answer-sentence">**5:** The stones and stent were successfully removed during this procedure by performing a sphincterotomy.</span>
-
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Target Output – Answer</em></strong> (with citations)</div>
-> <span class="answer-sentence">**1:** An endoscopic retrograde cholangiopancreatography, ERCP, was recommended to place a common bile duct stent <span class="citation" data-evidence="st4-evidence-1.1">[1]</span>.</span>
-> <span class="answer-sentence">**2:** This stent was placed to allow drainage of the biliary obstruction which was caused by stones and sludge <span class="citation" data-evidence="st4-evidence-1.1">[1]</span>.</span>
-> <span class="answer-sentence">**3:** Due to no improvement in liver function, the patient needed a repeat ERCP <span class="citation" data-evidence="st4-evidence-1.5">[5]</span>.</span>
-> <span class="answer-sentence">**4:** The repeat ERCP showed that the biliary stent placed in the first ERCP was obstructed by stones and sludge <span class="citation" data-evidence="st4-evidence-1.6">[6]</span>.</span>
-> <span class="answer-sentence">**5:** The stones and stent were successfully removed during this procedure by performing a sphincterotomy <span class="citation" data-evidence="st4-evidence-1.7">[7]</span>.</span>
-
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Sample System Response</em></strong> (under-citing – Precision 0.75, Recall 0.6, F1 0.67)</div>
-> <span class="answer-sentence">**1:** An endoscopic [...] bile duct stent <span class="citation" data-evidence="st4-evidence-1.1">[1]</span>.</span>
-> <span class="answer-sentence">**2:** This stent was placed [...] caused by stones and sludge.</span>
-> <span class="answer-sentence">**3:** Due to no improvement [...] repeat ERCP <span class="citation" data-evidence="st4-evidence-1.5">[5,</span><span class="citation" data-evidence="st4-evidence-1.6">6]</span>.</span>
-> <span class="answer-sentence">**4:** The repeat ERCP [...] obstructed by stones and sludge <span class="citation" data-evidence="st4-evidence-1.6">[6]</span>.</span>
-> <span class="answer-sentence">**5:** The stones and stent [...] sphincterotomy.</span>
-> <div style="margin-bottom:0.5em;margin-top:1em;"><strong><em>Sample System Response</em></strong> (over-citing – Precision 0.50, Recall 1.00, F1 0.67)</div>
-> <span class="answer-sentence">**1:** An endoscopic [...] bile duct stent <span class="citation" data-evidence="st4-evidence-1.1">[1]</span>.</span>
-> <span class="answer-sentence">**2:** This stent was placed [...] caused by stones and sludge <span class="citation" data-evidence="st4-evidence-1.1">[1,</span><span class="citation" data-evidence="st4-evidence-1.6">6]</span>.</span>
-> <span class="answer-sentence">**3:** Due to no improvement [...] repeat ERCP <span class="citation" data-evidence="st4-evidence-1.5">[5]</span>.</span>
-> <span class="answer-sentence">**4:** The repeat ERCP [...] obstructed by stones and sludge <span class="citation" data-evidence="st4-evidence-1.1">[1,</span><span class="citation" data-evidence="st4-evidence-1.5">5,</span><span class="citation" data-evidence="st4-evidence-1.6">6]</span>.</span>
-> <span class="answer-sentence">**5:** The stones and stent [...] sphincterotomy <span class="citation" data-evidence="st4-evidence-1.6">[6,</span><span class="citation" data-evidence="st4-evidence-1.7">7,</span><span class="citation" data-evidence="st4-evidence-1.8">8]</span>.</span>
-
-
-### More details
-* Participants may use one or both question variants (patient question and/or clinician-interpreted question) to support alignment decisions.
-  * Participants may also use their own system-generated clinician-interpreted question from Subtask 1 as additional question context for this subtask.
-* Alignment is performed at the **answer-sentence level**: each answer sentence links to zero, one, or multiple note sentences.
-* It is not mandatory to cite/align to all note sentences. Only align sentences that provide direct support.
-* Some answer sentences may be unsupported by the provided note excerpt.
-* There are no limitations on the number of note sentences that may be linked to a given answer sentence.
-* Alignments are **many-to-many**: one evidence sentence may support multiple answer sentences, and vice versa.
-* As with Subtask 3, at least one submitted run must follow the guideline prohibiting external knowledge; additional data is allowed but must be disclosed.
-
+* Teams can enter Subtask 3 independently. All teams align the same supplied reference lay answer, regardless of participation in Subtask 1.
+* A sentence that combines a fact about the patient’s care with a general medical explanation may link to both a note sentence and a MedlinePlus article.
+* Systems should identify the smallest set of sources that supports each sentence. When a sentence acknowledges a gap in the record, both lists may be empty, as in answer sentence 5.
 
 ## Data
 
-The dataset consists of patient-authored questions (inspired by real patient questions) and associated clinical note excerpts (derived from the MIMIC database[^mimic]).
-Each data instance is referred to as a case and contains:
-* A free-text **_Patient Question_**
-* A concise and focused **_Clinician-Interpreted Question_** (used as the reference for Subtask 1)
-* A **_Clinical Note Excerpt_** segmented into numbered sentences (sentence IDs are used for grounding).
-  * Each note sentence is manually annotated with a relevance label to mark its importance in answering the patient question as `"essential"` / `"supplementary"` / `"not-relevant"` (used as the reference for Subtask 2).
-* A reference clinician-authored **_Answer_** (used as the reference for Subtask 3).
-  * Each answer sentence is supported by zero or more sentences from the clinical note excerpt (used as the reference for Subtask 4).
-* **_Clinical Specialty_** of the case.
+The **ArchEHR-QA dataset**[^archehrdata] pairs patient questions with clinical note excerpts from the MIMIC-III[^mimic] and MIMIC-IV[^mimiciv] databases. The published [PhysioNet release](https://doi.org/10.13026/zzax-sy62)[^physionet] contains 167 cases.
 
-**ID format.** Case IDs and sentence IDs are integers stored as strings (e.g., `"1"`, `"5"`).
+Each case includes the following fields and annotations.
+
+* A free-text **_Patient Question_** and a concise **_Clinician-Interpreted Question_**.
+* A **_Clinical Note Excerpt_** split into numbered sentences. Each sentence has a relevance label of `"essential"`, `"supplementary"`, or `"not-relevant"` for the question.
+* A **_Clinician-Authored Answer_** with links from each answer sentence to zero or more supporting note sentences.
+* The **_Clinical Specialty_** of the case.
+
+### MedlinePlus articles
+
+A fixed **collection** of MedlinePlus articles will accompany the 2027 data release. These articles provide general medical information, such as how a procedure works.
+
+For each case, all teams receive the same **candidate set** of articles drawn from the collection. The proposed candidate set contains about ten articles, including all articles needed to answer the question and others on related topics that do not support the answer. Each article has a unique ID.
+
+Human annotators identify which note sentences and candidate articles support an answer to the question. Their selections form two **reference sets** per case, one for note sentence IDs and one for MedlinePlus article IDs. The article reference set can be empty even when the candidate set contains several articles.
 
 ### Development set
-The development set includes the gold outputs needed to develop and/or validate systems for the subtasks (e.g., clinician-interpreted questions, sentence-level evidence labels, reference answers, and answer–evidence alignments).
-These are case IDs 1–20 under the "dev" directory at the PhysioNet repository.
+
+Teams can use the 167 published cases to develop systems for working with clinical notes and identifying evidence. Before Phase A, a small set of newly curated development cases will be released with **reference lay answers**, candidate articles, reference sets, and links between individual answer sentences and their supporting evidence.
 
 ### Test set
-The test set provides the inputs (questions, note excerpts, and any required auxiliary fields) while withholding gold outputs.
-Participants submit predictions for any subset of subtasks they choose to attempt, following the formats defined in <a href="#system-submission" onclick="event.preventDefault(); document.querySelector('#system-submission').scrollIntoView({ behavior: 'smooth' });">System Submission</a>.
 
-#### Case usage by subtask (official evaluation)
+The **2027 test set** will consist of newly curated cases with the following inputs and annotations.
 
-* Subtasks 1–3: case IDs **121–167**
-* Subtask 4: case IDs **21–167**
-
+* A patient question and a numbered clinical note excerpt.
+* A candidate set of MedlinePlus articles.
+* A reference lay answer.
+* Separate reference sets of supporting note sentence IDs and MedlinePlus article IDs.
+* Links from each answer sentence to zero or more supporting note sentences and MedlinePlus articles.
 
 #### Staged release plan for the test data
 
-To support the sequential schedule of the shared task, test inputs will be released in stages:
+* **Phase A (Subtasks 1 and 2):** Teams receive the patient question, the numbered clinical note excerpt, and the candidate set of MedlinePlus articles for each case. The reference lay answers and reference sets are withheld.
+* **Phase B (Subtask 3):** After Phase A closes, teams receive the numbered reference lay answers along with the same case inputs and candidate sets. The reference sets and sentence-level links remain withheld.
 
-* **January 20, 2026:** Subtask 1 test data release (patient questions only) for cases **121–167**
-* **January 30, 2026:** Subtasks 2–3 test data release (clinician-interpreted questions + clinical note excerpts) for cases **121–167**
-* **February 16, 2026:** Subtask 4 test data release for cases **21–167**, including the **reference answer text** (with sentences numbered) to be aligned to the clinical note excerpt.
-  * Sentence relevance labels are **not included** in the test data releases.
-
+Case counts and ID ranges will accompany the release. See [Important Dates](#important-dates) for the schedule and [System Submission](#system-submission) for the prediction formats.
 
 ### Access
 
-The dataset is available on **PhysioNet** at **[https://doi.org/10.13026/zzax-sy62](https://doi.org/10.13026/zzax-sy62)**. Please sign up for PhysioNet[^physionet] and complete the required training to access the dataset.
-
+Access to the published [ArchEHR-QA dataset on PhysioNet](https://doi.org/10.13026/zzax-sy62) requires a credentialed PhysioNet account, completion of the CITI *Data or Specimens Only Research* training, and a signed project data use agreement.
+Access instructions for the 2027 development and test cases will be posted here.
 
 ## Evaluation
 
-Each subtask is evaluated independently using automatic metrics. Teams may participate in any subset of subtasks. There will be separate leaderboards for each of the subtasks.
+Each subtask is evaluated independently using automatic metrics. Teams may participate in any subset of the three subtasks.
 
-### Subtask 1: Question Interpretation
+### Subtask 1: Lay Answer Generation
 
-Subtask 1 is evaluated by comparing the system-generated clinician-interpreted question to the reference clinician-interpreted question.
-Outputs that violate the length constraint (15 words) will be truncated to the first 15 words before scoring.
-We report the following automatic **text generation metrics**:
+Subtask 1 evaluates the **relevance** and **readability** of the generated lay answer. Only the answer text is scored.
 
-* ROUGE[^rouge]
-* BERTScore[^bertscore]
-* AlignScore[^alignscore]
-* MEDCON[^medcon]
-
-
-### Subtask 2: Evidence Identification
-
-Subtask 2 is evaluated by comparing the set of evidence sentence IDs predicted by the system to the ground truth evidence set.
-We report **Precision**, **Recall**, and **F1** over the predicted versus gold evidence sentences.
-
-Two variants are reported:
-* **Strict:** only sentences labeled `"essential"` are treated as gold evidence.
-* **Lenient:** systems predicting sentences labeled `"supplementary"` will not be penalized.
-
-
-### Subtask 3: Answer Generation
-
-Subtask 3 evaluates the quality of the generated answer text relative to the reference answer.
-We report the following automatic **text generation metrics**:
+**Relevance.** In our study of evaluating AI responses to patients’ questions about hospitalization, automated metrics and human reviewers ranked systems similarly when the metrics used clinician-authored reference answers[^sonievaluation]. For this subtask, the following metrics compare the generated lay answer with a reference lay answer.
 
 * BLEU[^bleu]
 * ROUGE[^rouge]
@@ -440,220 +320,180 @@ We report the following automatic **text generation metrics**:
 * AlignScore[^alignscore]
 * MEDCON[^medcon]
 
+**Readability.** The following readability scores are computed directly from the generated lay answer.
 
-### Subtask 4: Answer–Evidence Alignment
+* Flesch–Kincaid Grade Level (FKGL)[^flesch]<sup>,</sup>[^kincaid]
+* Dale–Chall Readability Score (DCRS)[^dalechall]
+* Coleman–Liau Index (CLI)[^colemanliau]
 
-Subtask 4 is evaluated by comparing the system's predicted alignments between answer sentences and note sentences to the ground truth alignments.
-We report **Precision**, **Recall**, and **F1** over predicted alignment links.
+### Subtask 2: Evidence Identification
 
-* A predicted link is a pair *(answer sentence k → note sentence i)*.
-* Over-citing is penalized: extra links increase false positives and reduce Precision (and thus F1).
+Subtask 2 compares the IDs identified by the system with the corresponding human-annotated reference sets for each case. **Precision**, **Recall**, and **F1** are reported separately for clinical note sentences and MedlinePlus articles.
 
+**Clinical note sentences.** Two variants of each metric are reported.
+
+* **Strict:** Only sentences labeled `"essential"` count as gold evidence. Selecting a supplementary sentence counts as a false positive.
+* **Lenient:** Essential sentences remain the target. Selecting a sentence labeled `"supplementary"` incurs no penalty, and omitting one does not reduce recall.
+
+**MedlinePlus articles.** The article IDs identified by the system from the candidate set are compared with the reference set of article IDs for the case. The article F1 score is reported separately from both note sentence F1 scores.
+
+### Subtask 3: Evidence Alignment
+
+Subtask 3 compares the system’s predicted links with the reference links for each numbered answer sentence. **Precision**, **Recall**, and **F1** are reported separately for the two types of alignment.
+
+* **Clinical note alignment:** A link pairs an answer sentence ID with a supporting note sentence ID.
+* **MedlinePlus alignment:** A link pairs an answer sentence ID with a supporting MedlinePlus article ID.
+
+A link is correct when both IDs match a reference link in the same case. Extra links count as false positives and reduce precision. Missing links count as false negatives and reduce recall. For example, linking the right article to the wrong sentence introduces an extra link and leaves the correct link missing.
 
 ### Scoring scripts
 
-Scoring scripts are available on GitHub at [https://github.com/soni-sarvesh/archehr-qa-2026/tree/main/evaluation](https://github.com/soni-sarvesh/archehr-qa-2026/tree/main/evaluation).
-
+The scoring scripts for all three subtasks will be linked here when available.
 
 ## System Submission
 
-Please visit the respective **Codabench competitions (one per subtask)** to submit system outputs.
-Teams may participate in any subset of subtasks (1–4).
+Teams may enter one, two, or all three subtasks using the [2027 participant registration form](https://forms.gle/z7xazL6WZBK9Jnx8A). Registration helps the organizers match teams to their runs and send participation updates.
 
-Before submitting, please register your team using our participant registration form: [https://forms.gle/JkkE2g3rvyXMsTp99](https://forms.gle/JkkE2g3rvyXMsTp99).
-We will use this information to help match team registrations to Codabench submissions and for participation-related shared task communications.
+Teams will submit system predictions through Codabench[^codabench]. Competition links will be posted here before submissions open.
 
-* Each team may make **up to three successful submissions per subtask** to Codabench in total.
-* Please nominate your best submission on each Codabench competition by pushing it to the leaderboard.
-* We ask teams with multiple members to nominate a single member to make all submissions (to avoid duplicate accounts/submissions and confusion).
+**System runs**
 
-**Codabench Submission Links:**
-
-* Subtask 1 (Question Interpretation): [https://www.codabench.org/competitions/12865/](https://www.codabench.org/competitions/12865/)
-* Subtask 2 (Evidence Identification): [https://www.codabench.org/competitions/13526/](https://www.codabench.org/competitions/13526/)
-* Subtask 3 (Answer Generation): [https://www.codabench.org/competitions/13527/](https://www.codabench.org/competitions/13527/)
-* Subtask 4 (Evidence Alignment): [https://www.codabench.org/competitions/13528/](https://www.codabench.org/competitions/13528)
-
-
-The required submission formats for each subtask are as follows.
+* Each team nominates one member to upload all runs under the team’s account.
+* Each team may make **up to three successful submissions per subtask**.
+* Teams nominate one run per competition on the Codabench leaderboard for official reporting.
 
 ### Submission package
 
-All subtasks use results submissions only (no code execution).
-You will upload a **single `.zip` archive** containing your predictions.
+For each subtask entered, teams upload a single ZIP file with the following structure.
 
-Your zip file must be structured as:
-
-```pgsql
+```text
 submission.zip
 └── submission.json
 ```
 
-`submission.json` must be a valid JSON file containing a single array of objects, with one object per case in the evaluation split for that subtask:
+`submission.json` contains an array with one object per test case. Each object has two fields.
+
+* `case_id` (string): the ID supplied in the dataset.
+* `prediction`: the generated answer, the two sets of evidence IDs, or the sentence-level alignment records for that subtask.
+
+### Proposed formats by subtask
+
+The examples below use [Example Case #2](#example-case-2).
+
+#### Subtask 1: Lay Answer Generation
+
+The prediction is a **single string** containing only the lay answer. It must contain no citations to note sentence IDs or MedlinePlus IDs.
 
 ```json
 [
   {
-    "case_id": "1",
-    "prediction": "..."
-  }
-]
-```
-
-Each object must include:
-
-* `case_id` (string): the case identifier from the dataset.
-* `prediction`: the subtask-specific output (format depends on the subtask; see below).
-
-Because each Codabench competition is subtask-specific, the validator will expect the prediction field to match the format for that subtask.
-
-### Required formats by subtask
-
-#### Subtask 1: Question Interpretation
-
-For Subtask 1, `prediction` must be a string containing the clinician-interpreted question (≤ 15 words).
-
-Example `submission.json`
-
-```json
-[
-  {
-    "case_id": "1",
-    "prediction": "Why was ERCP recommended over medication-based treatment for CBD sludge?"
+    "case_id": "2",
+    "prediction": "Your dad’s heart failure caused fluid to build up, leaving his legs swollen and making it hard to breathe. His team gave him Lasix through a vein to remove the extra fluid. Lasix helps the kidneys remove extra salt and water through the urine. As his symptoms improved, he needed only a small amount of oxygen for comfort. The note doesn’t say why he received that exact dose."
   }
 ]
 ```
 
 #### Subtask 2: Evidence Identification
 
-For Subtask 2, `prediction` must be an array of strings, where each string is a sentence ID from the provided clinical note excerpt (e.g., `"1"`, `"5"`).
-
-Example `submission.json`
+Each prediction contains **two arrays of strings**. `note_sentence_id` lists the identified note sentence IDs. `medlineplus_id` lists the IDs of the articles identified from the candidate set. An empty array (`[]`) indicates that no evidence of that type was identified.
 
 ```json
 [
   {
-    "case_id": "1",
-    "prediction": ["1", "5", "6", "7"]
+    "case_id": "2",
+    "prediction": {
+      "note_sentence_id": ["1", "4"],
+      "medlineplus_id": ["a616046"]
+    }
   }
 ]
 ```
 
-#### Subtask 3: Answer Generation
+#### Subtask 3: Evidence Alignment
 
-For Subtask 3, `prediction` must be a string containing the generated answer (≤ 75 words).
-
-Example `submission.json`
+Each prediction contains **one entry for every sentence** of the supplied reference lay answer. The `answer_id` field identifies the sentence. The `note_sentence_id` and `medlineplus_id` arrays list the IDs of its supporting note sentences and candidate articles. IDs are strings and retain any leading zeros. An empty array (`[]`) indicates that the sentence has no supporting evidence of that type.
 
 ```json
 [
   {
-    "case_id": "1",
-    "prediction": "ERCP was used to relieve a bile duct obstruction caused by stones and sludge by placing a common bile duct stent. Because liver tests and bilirubin continued to worsen, the patient required a repeat ERCP, which found the stent obstructed by sludge and stones. Once the INR normalized, a sphincterotomy was performed and stones were removed, improving drainage."
-  }
-]
-```
-
-#### Subtask 4: Answer–Evidence Alignment
-
-For Subtask 4, `prediction` must be an array of objects representing sentence-level alignments between the input answer sentences and the note excerpt sentences.
-
-Example `submission.json`
-
-```json
-[
-  {
-    "case_id": "1",
+    "case_id": "2",
     "prediction": [
-      {
-        "answer_id": "1",
-        "evidence_id": ["1"]
-      },
-      {
-        "answer_id": "2",
-        "evidence_id": ["5", "6"]
-      }
+      {"answer_id": "1", "note_sentence_id": ["1"], "medlineplus_id": []},
+      {"answer_id": "2", "note_sentence_id": ["4"], "medlineplus_id": []},
+      {"answer_id": "3", "note_sentence_id": [], "medlineplus_id": ["a616046"]},
+      {"answer_id": "4", "note_sentence_id": ["4"], "medlineplus_id": []},
+      {"answer_id": "5", "note_sentence_id": [], "medlineplus_id": []}
     ]
   }
 ]
 ```
 
-Each element in `prediction` must contain:
-
-* answer_id (string): the answer sentence ID from the input answer text.
-* evidence_id (array of strings): the list of note sentence IDs that support that answer sentence.
-  * Use an empty list (`[` `]`) for unsupported answer sentences
-
-
 ## Paper Submission
-All shared task participants are invited to submit a paper describing their systems to the Proceedings of the Third Workshop on Patient-Oriented Language Processing (CL4Health) at LREC 2026.
-Shared task papers will go through a faster review process.
+
+All participating teams are invited to submit a system description paper to BioNLP 2027. Shared task papers undergo expedited peer review, and most are accepted for publication.
+
+Authors are responsible for verifying the references, methods, and results in their papers. **Fully AI-generated papers with flaws such as fabricated citations or invented experimental results will not be accepted for publication.**
+
+Accepted papers will appear in the Proceedings of the 26th Workshop on Biomedical Natural Language Processing (BioNLP) at ACL 2027.
 
 ### Paper length (based on participation)
-* If you participate in **exactly one** subtask, we encourage a **short paper**.
-* If you participate in **more than one** subtask, you may submit either a short paper or a **long paper**.
+
+* Teams describing **one subtask** are encouraged to submit a short paper.
+* Teams describing **more than one subtask** may choose to submit a short or full paper.
 
 ### Format
-Unless otherwise specified below, please follow the official LREC 2026 paper guidelines. For details, refer to the LREC [Author's Kit](https://lrec2026.info/authors-kit/).
 
-* **Length:** Papers may be submitted as either a **short paper (4 pages)** or a **long paper (8 pages)** (content pages). Unlimited space is allowed after the conclusion for limitations (encouraged), ethical considerations (encouraged), and references.
-* **Anonymity:** Submissions must be **non-anonymized** (i.e., include author names and affiliations).
-* **Title format:** Paper titles must follow: “{TEAM_NAME} at ArchEHR-QA 2026: {DESCRIPTIVE_TITLE}”, where the descriptive title reflects your approach.
-* **Template:** The Overleaf LaTeX template is available [here](https://www.overleaf.com/read/kjnddcxdrfmt#2032dc).
-
+* **Length:** BioNLP lists up to 4 content pages for short papers or 8 for full papers, and one additional page in the final camera-ready version. Unlimited space is allowed after the conclusion for limitations (required), ethical considerations (encouraged), acknowledgments, and references.
+* **Anonymity:** Submissions must be non-anonymized (i.e., include author names and affiliations).
+* **Title format:** The proposed format is *"{TEAM_NAME} at ArchEHR-QA 2027: {DESCRIPTIVE_TITLE}"*, where the descriptive title reflects the team’s approach.
+* **Template:** The workshop requests PDFs using the [ACL style files](https://github.com/acl-org/acl-style-files).
 
 ### Submissions
-All submissions will go through the Softconf/START Conference Manager at [https://softconf.com/lrec2026/CL4Health/](https://softconf.com/lrec2026/CL4Health/).
-When submitting your paper, on the **Submission Page** please select **Submission Type → Shared Task (Archer)** from the dropdown.
 
-Regardless of participants' decision to submit a paper, they must submit a **short one-paragraph summary (about 75 words)** of their best system for each subtask they participated in to [**sarvesh.soni@nih.gov**](mailto:sarvesh.soni@nih.gov) to be included in the shared task overview paper.
+The paper submission link will be posted here when BioNLP announces it.
 
-### References
-We ask participants to ensure that their paper includes proper citations to both the shared task overview paper and the dataset paper.
+For the task overview, the organizers request **a short paragraph (up to 75 words)** describing each team’s best system for each subtask entered. All teams, including those that do not submit a paper, are requested to send their summaries to [sarvesh.soni@nih.gov](mailto:sarvesh.soni@nih.gov).
 
+### Citing the task and dataset
+
+Teams should cite the 2027 shared task overview and the dataset paper[^archehrdata] when describing their systems. The original task overview papers are also available for background[^archehr2025]<sup>,</sup>[^archehr2026].
 
 **Overview _(tentative)_:**
+
 ```bibtex
-@inproceedings{soni-etal-2026-archehr-qa,
-  title = "Overview of the ArchEHR-QA 2026 Shared Task on Grounded Question Answering from Electronic Health Records",
+@inproceedings{soni-etal-2027-archehr-qa,
+  title = "Overview of the {ArchEHR-QA} 2027 Shared Task on Patient-Centered Grounded Question Answering from Electronic Health Records",
   author = "Soni, Sarvesh and Demner-Fushman, Dina",
-  booktitle = "Proceedings of the Third Workshop on Patient-Oriented Language Processing (CL4Health)",
-  year = "2026",
-  address = "Palma, Mallorca (Spain)",
-  publisher = "ELRA",
+  booktitle = "Proceedings of the 26th Workshop on Biomedical Natural Language Processing",
+  month = aug,
+  year = "2027",
+  address = "Kyoto, Japan",
+  publisher = "Association for Computational Linguistics",
 }
 ```
 
 **Dataset:**
+
 ```bibtex
 @article{soni-demner-fushman-2026-dataset,
   title = {A Dataset for Addressing Patient's Information Needs related to Clinical Course of Hospitalization},
   author = {Soni, Sarvesh and Demner-Fushman, Dina},
   journal = {Scientific Data},
   year = {2026},
-  month = {02},
-  date = {2026-02-25},
-  doi = {10.1038/s41597-026-06639-z},
-  url = {https://doi.org/10.1038/s41597-026-06639-z},
-  issn = {2052-4463}
+  doi = {10.1038/s41597-026-06639-z}
 }
 ```
-
 
 ## Organizers
 
 <table style="border-collapse: collapse; border: none;">
   <tr>
     <td style="border: none; text-align: center;">
-      <!-- <img src="/assets/img/Sarvesh_Soni.jpg" alt="Sarvesh Soni"
-            style="border-radius: 60%; height: 190px; object-fit: cover;"><br> -->
-      <img src="/assets/img/Sarvesh_Soni.jpg" alt="Sarvesh Soni"
-            style="width: 190px; height: 190px; border-radius: 50%; object-fit: cover;"><br>
+      <img src="/assets/img/Sarvesh_Soni.jpg" alt="Sarvesh Soni" style="width: 190px; height: 190px; border-radius: 50%; object-fit: cover;"><br>
       <h2 style="margin-bottom: 0;"><a href="https://soni-sarvesh.github.io/">Sarvesh Soni</a></h2>
       <h3 style="margin-top: 5px;"><a href="https://soni-sarvesh.github.io/">NLM, NIH</a></h3>
     </td>
     <td style="border: none; text-align: center;">
-      <!-- <img src="/assets/img/Dina_Demner-Fushman.jpg" alt="Dina Demner-Fushman" style="border-radius: 60%; height: 190px; object-fit: cover;"><br> -->
       <img src="/assets/img/Dina_Demner-Fushman.jpg" alt="Dina Demner-Fushman" style="width: 190px; height: 190px; border-radius: 50%; object-fit: cover;"><br>
       <h2 style="margin-bottom: 0;"><a href="https://www.nlm.nih.gov/research/researchstaff/DemnerFushmanDina.html">Dina Demner-Fushman</a></h2>
       <h3 style="margin-top: 5px;"><a href="https://www.nlm.nih.gov/research/researchstaff/DemnerFushmanDina.html">NLM, NIH</a></h3>
@@ -661,26 +501,25 @@ We ask participants to ensure that their paper includes proper citations to both
   </tr>
 </table>
 
+Questions about participation, data access, or the subtasks can be posted to the [ArchEHR-QA Google Group](https://groups.google.com/g/archehr-qa).
+
 ## Program Committee
 
-* **Mohammad Arvan**, University of Illinois at Chicago, US
-* **Surabhi Datta**, IMO Health, US
-* **Sy Hwang**, University of Pennsylvania, US
-* **Samah Jarad-Fodeh**, Yale University, US
-* **Saran Krishnasamy**, GigitAI, US
-* **Vineet Mishra**, HCL Tech, US
-* **Anindita Nath**, CDC, US
-* **Aleksandr Nesterov**, Artificial Intelligence Research Institute, Russia
-* **Roshan Santhosh**, Adobe, US
-* **Suzanne Tamang**, Center for Population Health Sciences, Stanford University, US
-* **Talia Tseriotou**, Queen Mary University of London, UK
+The organizers invite members of the research community to join the ArchEHR-QA 2027 program committee. Responsibilities include reviewing shared task papers. Those interested in serving can email [**sarvesh.soni@nih.gov**](mailto:sarvesh.soni@nih.gov).
+
+The 2027 committee will be listed here once confirmed.
 
 ## References
 
-[^linetal2003]: Lin, J., Quan, D., Sinha, V., Bakshi, K., Huynh, D., Katz, B., & Karger, D. R. (2003, September). What Makes a Good Answer? The Role of Context in Question Answering. In INTERACT. [link](https://groups.csail.mit.edu/infolab/publications/Lin-etal-INTERACT03.pdf)
-[^jeonetal2006]: Jeon, J., Croft, W. B., Lee, J. H., & Park, S. (2006, August). A framework to predict the quality of answers with non-textual features. In Proceedings of the 29th annual international ACM SIGIR conference on Research and development in information retrieval (pp. 228-235). [https://doi.org/10.1145/1148170.1148212](https://doi.org/10.1145/1148170.1148212)
-[^mimic]: Alistair E. W. Johnson, Tom J. Pollard, Lu Shen, Li-wei H. Lehman, Mengling Feng, Mohammad Ghassemi, Benjamin Moody, Peter Szolovits, Leo Anthony Celi, and Roger G. Mark. 2016. MIMIC-III, a freely accessible critical care database. Scientific Data, 3(1):160035. [https://doi.org/10.1038/sdata.2016.35](https://doi.org/10.1038/sdata.2016.35)
-[^physionet]: PhysioNet. [https://physionet.org/](https://physionet.org/) Accessed Dec 26, 2024
+[^archehr2025]: Sarvesh Soni, Soumya Gayen, and Dina Demner-Fushman. 2025. *Overview of the ArchEHR-QA 2025 Shared Task on Grounded Question Answering from Electronic Health Records*. Proceedings of the 24th Workshop on Biomedical Language Processing, pp. 396–405. [ACL Anthology](https://aclanthology.org/2025.bionlp-1.34/)
+[^archehr2026]: Sarvesh Soni and Dina Demner-Fushman. 2026. *Overview of the ArchEHR-QA 2026 Shared Task on Grounded Question Answering from Electronic Health Records*. Proceedings of the Third Workshop on Patient-Oriented Language Processing (CL4Health) @ LREC 2026, pp. 255–267. [ACL Anthology](https://aclanthology.org/2026.cl4health-1.23/)
+[^archehrdata]: Soni, S., & Demner-Fushman, D. (2026). A Dataset for Addressing Patient’s Information Needs related to Clinical Course of Hospitalization. *Scientific Data*, 13, 523. [Dataset paper](https://doi.org/10.1038/s41597-026-06639-z)
+[^physionet]: Soni, S., & Demner-Fushman, D. (2026). ArchEHR-QA, version 1.4. PhysioNet. [Dataset, access requirements and release notes](https://doi.org/10.13026/sneb-dn55)
+[^sonievaluation]: Soni, S., & Demner-Fushman, D. (2026). Automated evaluation can distinguish the good and bad AI responses to patient questions about hospitalization. *npj Digital Medicine*, 9, 656. [https://doi.org/10.1038/s41746-026-02727-x](https://doi.org/10.1038/s41746-026-02727-x)
+[^flesch]: Flesch R. A new readability yardstick. Journal of Applied Psychology. 1948;32(3):221–33. [doi:10.1037/h0057532](https://doi.org/10.1037/h0057532)
+[^kincaid]: Kincaid JP, Fishburne RP Jr, Rogers RL, Chissom BS. Derivation of New Readability Formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for Navy Enlisted Personnel. 1975. [Research Branch Report 8-75](https://stars.library.ucf.edu/istlibrary/56/)
+[^dalechall]: Dale E, Chall JS. A Formula for Predicting Readability. Educational Research Bulletin [Internet]. 1948 [cited 2026 Jul 12];27(1):11–20, 28. [JSTOR](https://www.jstor.org/stable/1473169)
+[^colemanliau]: Coleman M, Liau TL. A computer readability formula designed for machine scoring. Journal of Applied Psychology. 1975;60(2):283–4. [doi:10.1037/h0076540](https://doi.org/10.1037/h0076540)
 [^bleu]: Papineni, K., Roukos, S., Ward, T., & Zhu, W. J. (2002, July). Bleu: a method for automatic evaluation of machine translation. In Proceedings of the 40th annual meeting of the Association for Computational Linguistics (pp. 311-318). [https://doi.org/10.3115/1073083.1073135](https://doi.org/10.3115/1073083.1073135)
 [^rouge]: Chin-Yew Lin. 2004. ROUGE: A Package for Automatic Evaluation of Summaries. In Text Summarization Branches Out, pages 74–81, Barcelona, Spain. Association for Computational Linguistics. [https://aclanthology.org/W04-1013/](https://aclanthology.org/W04-1013/)
 [^sari]: Xu, W., Napoles, C., Pavlick, E., Chen, Q., & Callison-Burch, C. (2016). Optimizing statistical machine translation for text simplification. Transactions of the Association for Computational Linguistics, 4, 401-415. [https://aclanthology.org/Q16-1029/](https://aclanthology.org/Q16-1029/)
@@ -688,3 +527,8 @@ We ask participants to ensure that their paper includes proper citations to both
 [^alignscore]: Yuheng Zha, Yichi Yang, Ruichen Li, and Zhiting Hu. 2023. AlignScore: Evaluating Factual Consistency with A Unified Alignment Function. In Anna Rogers, Jordan Boyd-Graber, and Naoaki Okazaki, editors, Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 11328–11348, Toronto, Canada. Association for Computational Linguistics. [https://doi.org/10.18653/v1/2023.acl-long.634](https://doi.org/10.18653/v1/2023.acl-long.634)
 [^medcon]: Wen-wai Yim, Yujuan Fu, Asma Ben Abacha, Neal Snider, Thomas Lin, and Meliha Yetisgen. 2023. Aci-bench: a Novel Ambient Clinical Intelligence Dataset for Benchmarking Automatic Visit Note Generation. Scientific Data, 10(1):586. [https://doi.org/10.1038/s41597-023-02487-3](https://doi.org/10.1038/s41597-023-02487-3)
 [^codabench]: Zhen Xu, Sergio Escalera, Adrien Pavão, Magali Richard, Wei-Wei Tu, Quanming Yao, Huan Zhao, and Isabelle Guyon. 2022. Codabench: Flexible, easy-to-use, and reproducible meta-benchmark platform. Patterns, 3(7):100543. [https://doi.org/10.1016/j.patter.2022.100543](https://doi.org/10.1016/j.patter.2022.100543)
+[^bionlp2027]: BioNLP 2027. [Workshop calendar](https://krobertslab.github.io/websites/bionlp2027/#dates) and [paper submission guidelines](https://krobertslab.github.io/websites/bionlp2027/#submission).
+[^mimic]: Alistair E. W. Johnson, Tom J. Pollard, Lu Shen, Li-wei H. Lehman, Mengling Feng, Mohammad Ghassemi, Benjamin Moody, Peter Szolovits, Leo Anthony Celi, and Roger G. Mark. 2016. MIMIC-III, a freely accessible critical care database. Scientific Data, 3(1):160035. [https://doi.org/10.1038/sdata.2016.35](https://doi.org/10.1038/sdata.2016.35)
+[^mimiciv]: Johnson, A. E. W., et al. (2023). MIMIC-IV, a freely accessible electronic health record dataset. *Scientific Data*, 10, 1. [https://doi.org/10.1038/s41597-022-01899-x](https://doi.org/10.1038/s41597-022-01899-x)
+[^linetal2003]: Lin, J., Quan, D., Sinha, V., Bakshi, K., Huynh, D., Katz, B., & Karger, D. R. (2003, September). What Makes a Good Answer? The Role of Context in Question Answering. In INTERACT. [link](https://groups.csail.mit.edu/infolab/publications/Lin-etal-INTERACT03.pdf)
+[^jeonetal2006]: Jeon, J., Croft, W. B., Lee, J. H., & Park, S. (2006, August). A framework to predict the quality of answers with non-textual features. In Proceedings of the 29th annual international ACM SIGIR conference on Research and development in information retrieval (pp. 228-235). [https://doi.org/10.1145/1148170.1148212](https://doi.org/10.1145/1148170.1148212)
