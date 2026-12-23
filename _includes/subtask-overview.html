@@ -1,0 +1,95 @@
+{% assign lasix = site.data.lasix %}
+{% assign selected_notes = lasix.answer | map: "note" | compact | uniq %}
+{% assign selected_articles = lasix.answer | map: "article" | compact | uniq %}
+<figure class="subtask-overview">
+  <figcaption>
+    <strong>Case #1 · Lasix and oxygen</strong>
+    <span>Inputs for all three subtasks</span>
+  </figcaption>
+
+  <div class="shared-inputs">
+    <strong>Patient question (paraphrased)</strong>
+    <p>Why did my dad get so much Lasix when his legs were already swollen? Why did the team turn down his oxygen?</p>
+
+    <strong>Clinical note excerpt</strong>
+    <div class="clinical-note">
+      {% for sentence in lasix.notes %}
+        <span id="overview-note-{{ forloop.index }}"><b>{{ forloop.index }}.</b> {{ sentence | escape }}</span>
+        {% if forloop.index == 4 %}<br>{% endif %}
+      {% endfor %}
+    </div>
+
+    <strong>MedlinePlus · {{ lasix.articles.size }} candidate articles</strong>
+    <div class="candidates articles">
+      {% for article in lasix.articles %}
+        <button type="button" id="overview-article-{{ article.id }}" data-preview="article-{{ article.id }}" data-title="{{ article.title | escape }}" aria-label="{{ article.title | escape }}, ID {{ article.id }}"></button>
+      {% endfor %}
+    </div>
+    <div class="article-preview" role="status">Hover or tap an article to see its title and ID.</div>
+  </div>
+
+  <div class="task">
+    <a class="task-name" href="#subtask-1-lay-answer-generation">Subtask 1: Lay Answer Generation</a>
+    <p class="lay-answer">{% for sentence in lasix.answer %}<span id="overview-answer-{{ forloop.index }}">{{ sentence.text | escape }}</span> {% endfor %}</p>
+  </div>
+
+  <div class="task">
+    <a class="task-name" href="#subtask-2-evidence-identification">Subtask 2: Evidence Identification</a>
+    <p class="hint">Hover or tap a sentence ID to highlight it in the note. Article IDs open MedlinePlus in a new tab.</p>
+    <div class="selection">
+      <strong>Candidates</strong>
+      <strong>Selected IDs</strong>
+      <div class="pool">
+        {{ lasix.notes.size }} note sentences
+        <div class="candidates">
+          {% for sentence in lasix.notes %}
+            <button type="button" data-preview="note-{{ forloop.index }}" aria-label="Note sentence {{ forloop.index }}"{% if selected_notes contains forloop.index %} class="selected"{% endif %}>{{ forloop.index }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="sources">
+        {% for id in selected_notes %}
+          <button type="button" data-preview="note-{{ id }}" aria-label="Note sentence {{ id }}">{{ id }}</button>
+        {% endfor %}
+      </div>
+      <div class="pool">
+        {{ lasix.articles.size }} MedlinePlus articles
+        <div class="candidates articles">
+          {% for article in lasix.articles %}
+            <button type="button" data-preview="article-{{ article.id }}" aria-label="{{ article.title | escape }}, ID {{ article.id }}"{% if selected_articles contains article.id %} class="selected"{% endif %}></button>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="sources">
+        {% for id in selected_articles %}
+          {% assign article = lasix.articles | where: "id", id | first %}
+          <a class="article" href="https://medlineplus.gov/{{ article.path }}" data-preview="article-{{ id }}">{{ id }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="task">
+    <a class="task-name" href="#subtask-3-evidence-alignment">Subtask 3: Evidence Alignment</a>
+    <p class="hint">For this example, the supplied answer is the one shown in Subtask 1. Hover or tap a sentence to highlight its full wording.</p>
+    <div class="alignment">
+      <strong>Supplied answer (abridged)</strong>
+      <strong>Supporting evidence</strong>
+      {% for sentence in lasix.answer %}
+        <button type="button" data-preview="answer-{{ forloop.index }}">{{ forloop.index }}. {{ sentence.short | escape }}</button>
+        <div class="sources">
+          {% if sentence.note %}
+            <button type="button" data-preview="note-{{ sentence.note }}">Note sentence&nbsp;{{ sentence.note }}</button>
+          {% elsif sentence.article %}
+            {% assign article = lasix.articles | where: "id", sentence.article | first %}
+            <a class="article" href="https://medlineplus.gov/{{ article.path }}" data-preview="article-{{ sentence.article }}">Article {{ sentence.article }}</a>
+          {% else %}
+            No links
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="source-preview" hidden></div>
+</figure>
+<script defer src="{{ '/assets/js/subtask-overview.js' | relative_url }}"></script>

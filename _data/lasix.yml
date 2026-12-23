@@ -1,0 +1,60 @@
+# Shared by the overview and the detailed Lasix example. List order determines sentence IDs.
+notes:
+  - "Acute diastolic heart failure: Pt developed signs and symptoms of volume overload with shortness of breath, increased oxygen requirement and lower extremity edema."
+  - "Echo showed preserved EF, no WMA and worsening AI."
+  - "CHF most likely secondary to worsening valvular disease."
+  - "He was diuresed with lasix IV, intermittently on lasix gtt then transitioned to PO torsemide with improvement in symptoms, although remained on a small amount of supplemental oxygen for comfort."
+  - "Respiratory failure: The patient was intubated for lethargy and acidosis initially and was given 8 L on his presentation to help maintain his BP's."
+  - "This undoubtedly contributed to his continued hypoxemic respiratory failure."
+  - "He was advanced to pressure support with stable ventilation and oxygenation."
+  - "On transfer to the CCU patient was still intubated but off pressors."
+  - "Patient was extubated successfully."
+  - "He was reintubated transiently for 48 hours for urgent TEE and subsequently extubated without adverse effect or complication."
+
+articles:
+  - title: Breathing Problems
+    id: breathingproblems
+    path: breathingproblems.html
+  - title: Edema
+    id: edema
+    path: edema.html
+  - title: Fluid and Electrolyte Balance
+    id: fluidandelectrolytebalance
+    path: fluidandelectrolytebalance.html
+  - title: Furosemide Injection
+    id: a616046
+    path: druginfo/meds/a616046.html
+  - title: Heart Failure
+    id: heartfailure
+    path: heartfailure.html
+  - title: Heart Valve Diseases
+    id: heartvalvediseases
+    path: heartvalvediseases.html
+  - title: Oxygen Therapy
+    id: oxygentherapy
+    path: oxygentherapy.html
+  - title: Pulse Oximetry
+    id: pulse-oximetry
+    path: lab-tests/pulse-oximetry/
+  - title: Spironolactone
+    id: a682627
+    path: druginfo/meds/a682627.html
+  - title: Torsemide
+    id: a601212
+    path: druginfo/meds/a601212.html
+
+answer:
+  - text: Your dad’s heart failure caused fluid to build up, leaving his legs swollen and making it hard to breathe.
+    short: Fluid buildup caused swelling and breathlessness.
+    note: 1
+  - text: His team gave him Lasix through a vein to remove the extra fluid.
+    short: His team gave him Lasix through a vein.
+    note: 4
+  - text: Lasix helps the kidneys remove extra salt and water through the urine.
+    short: Lasix helps remove extra salt and water.
+    article: a616046
+  - text: As his symptoms improved, he needed only a small amount of oxygen for comfort.
+    short: He still needed a little oxygen for comfort.
+    note: 4
+  - text: The note doesn’t say why he received that exact dose.
+    short: The note doesn’t explain the exact dose.

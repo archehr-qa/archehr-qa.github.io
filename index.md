@@ -44,6 +44,8 @@ ArchEHR-QA 2027 comprises **three complementary subtasks**. Teams may participat
 * [Subtask 2: Evidence Identification](#subtask-2-evidence-identification) — Identify the note sentences and MedlinePlus articles needed to answer the patient’s question.
 * [Subtask 3: Evidence Alignment](#subtask-3-evidence-alignment) — Link each sentence of a supplied reference lay answer to the note sentences and MedlinePlus articles that support it.
 
+{% include subtask-overview.html %}
+
 ### Example Cases from Dataset
 
 The patient questions and numbered clinical note excerpts below come from ArchEHR-QA[^archehrdata]. Each case includes an illustrative lay answer written for the 2027 task. Only the answer text is expected for Subtask 1. The separate evidence annotations illustrate Subtasks 2 and 3. Each bracketed ID links to a note sentence or a MedlinePlus article description.
@@ -52,20 +54,53 @@ The expandable list below each note shows an illustrative candidate set of ten M
 
 <p id="example-case-1" style="margin-bottom: 1em;"><strong><em>Example Case #1</em></strong></p>
 > <div style="margin-bottom:0.5em;"><strong><em>Patient Question</em></strong></div>
+> I just wrote about my dad given multiple shots of lasciks after he was already so swelled his shin looked like it would burst open.
+> Why would they give him so much.
+> He was on oxygen and they took him off of the higher flow rate.
+
+> <div style="margin-bottom:0.5em;"><strong><em>Clinical Note Excerpt</em></strong> (sentences numbered for grounding)</div>
+> {% for sentence in site.data.lasix.notes %}<span id="evidence-1.{{ forloop.index }}"><strong>{{ forloop.index }}:</strong> {{ sentence | escape }}</span> {% if forloop.index == 4 %}<br><br>{% endif %}{% endfor %}
+
+> <details class="candidate-articles" markdown="1">
+> <summary><strong>Candidate MedlinePlus Articles (10)</strong></summary>
+>
+> | Article | ID |
+> | --- | --- |{% for article in site.data.lasix.articles %}
+> | [{{ article.title }}](https://medlineplus.gov/{{ article.path }}) | `{{ article.id }}` |{% endfor %}
+>
+> </details>
+
+> <div style="margin-bottom:0.5em;"><strong><em>Lay Answer (Subtask 1)</em></strong></div>
+> {{ site.data.lasix.answer | map: "text" | join: " " }}
+>
+> **Evidence Identification (Subtask 2)**<br>
+> Note sentence IDs `1`, `4` · MedlinePlus ID `a616046`
+>
+> **Evidence Alignment (Subtask 3)**<br>
+> <span class="answer-sentence">1. Fluid buildup <a class="citation" href="#evidence-1.1" data-evidence="evidence-1.1" aria-label="Note sentence 1">[1]</a></span><br>
+> <span class="answer-sentence">2. Treatment with Lasix <a class="citation" href="#evidence-1.4" data-evidence="evidence-1.4" aria-label="Note sentence 4">[4]</a></span><br>
+> <span class="answer-sentence">3. How Lasix works <a class="citation" href="#medlineplus-a616046" data-evidence="medlineplus-a616046" aria-label="MedlinePlus article a616046">[a616046]</a></span><br>
+> <span class="answer-sentence">4. Oxygen use <a class="citation" href="#evidence-1.4" data-evidence="evidence-1.4" aria-label="Note sentence 4">[4]</a></span><br>
+> <span class="answer-sentence">5. Reason for the exact dose (no supporting IDs)</span>
+>
+> <p class="example-source" id="medlineplus-a616046"><a href="https://medlineplus.gov/druginfo/meds/a616046.html">[a616046] MedlinePlus — Furosemide Injection</a> explains how furosemide (Lasix) helps the body get rid of extra fluid and why it may be given by injection.</p>
+
+<p id="example-case-2" style="margin-bottom: 1em;"><strong><em>Example Case #2</em></strong></p>
+> <div style="margin-bottom:0.5em;"><strong><em>Patient Question</em></strong></div>
 > I had severe abdomen pain and was hospitalised for 15 days in ICU, diagnoised with CBD sludge.
 > Doctor advised for ERCP.
 > My question is if the sludge was there does not any medication help in flushing it out?
 > Whether ERCP was the only cure?
 
 > <div style="margin-bottom:0.5em;"><strong><em>Clinical Note Excerpt</em></strong> (sentences numbered for grounding)</div>
-> <span id="evidence-1.1">**1:** During the ERCP a pancreatic stent was required to facilitate access to the biliary system (removed at the end of the procedure), and a common bile duct stent was placed to allow drainage of the biliary obstruction caused by stones and sludge.</span>
+> <span id="evidence-2.1">**1:** During the ERCP a pancreatic stent was required to facilitate access to the biliary system (removed at the end of the procedure), and a common bile duct stent was placed to allow drainage of the biliary obstruction caused by stones and sludge.</span>
 > **2:** However, due to the patient's elevated INR, no sphincterotomy or stone removal was performed.
 > **3:** Frank pus was noted to be draining from the common bile duct, and post-ERCP it was recommended that the patient remain on IV Zosyn for at least a week.
 > **4:** The Vancomycin was discontinued.
 > <p style="margin-top: 0.5em;"></p>
-> <span id="evidence-1.5">**5:** On hospital day 4 (post-procedure day 3) the patient returned to ERCP for re-evaluation of her biliary stent as her LFTs and bilirubin continued an upward trend.</span>
-> <span id="evidence-1.6">**6:** On ERCP the previous biliary stent was noted to be acutely obstructed by biliary sludge and stones.</span>
-> <span id="evidence-1.7">**7:** As the patient's INR was normalized to 1.2, a sphincterotomy was safely performed, with removal of several biliary stones in addition to the common bile duct stent.</span>
+> <span id="evidence-2.5">**5:** On hospital day 4 (post-procedure day 3) the patient returned to ERCP for re-evaluation of her biliary stent as her LFTs and bilirubin continued an upward trend.</span>
+> <span id="evidence-2.6">**6:** On ERCP the previous biliary stent was noted to be acutely obstructed by biliary sludge and stones.</span>
+> <span id="evidence-2.7">**7:** As the patient's INR was normalized to 1.2, a sphincterotomy was safely performed, with removal of several biliary stones in addition to the common bile duct stent.</span>
 > **8:** At the conclusion of the procedure, retrograde cholangiogram was negative for filling defects.
 
 > <details class="candidate-articles" markdown="1">
@@ -97,69 +132,13 @@ The expandable list below each note shows an illustrative candidate set of ten M
 > Note sentence IDs `1`, `5`, `6`, `7` · MedlinePlus ID `007479`
 >
 > **Evidence Alignment (Subtask 3)**<br>
-> <span class="answer-sentence">1. Stent placement <a class="citation" href="#evidence-1.1" data-evidence="evidence-1.1" aria-label="Note sentence 1">[1]</a></span><br>
+> <span class="answer-sentence">1. Stent placement <a class="citation" href="#evidence-2.1" data-evidence="evidence-2.1" aria-label="Note sentence 1">[1]</a></span><br>
 > <span class="answer-sentence">2. Purpose of ERCP <a class="citation" href="#medlineplus-007479" data-evidence="medlineplus-007479" aria-label="MedlinePlus article 007479">[007479]</a></span><br>
-> <span class="answer-sentence">3. Reason for the second ERCP and its findings <a class="citation" href="#evidence-1.5" data-evidence="evidence-1.5" aria-label="Note sentence 5">[5]</a><a class="citation" href="#evidence-1.6" data-evidence="evidence-1.6" aria-label="Note sentence 6">[6]</a></span><br>
-> <span class="answer-sentence">4. Stent and stone removal <a class="citation" href="#evidence-1.7" data-evidence="evidence-1.7" aria-label="Note sentence 7">[7]</a></span><br>
+> <span class="answer-sentence">3. Reason for the second ERCP and its findings <a class="citation" href="#evidence-2.5" data-evidence="evidence-2.5" aria-label="Note sentence 5">[5]</a><a class="citation" href="#evidence-2.6" data-evidence="evidence-2.6" aria-label="Note sentence 6">[6]</a></span><br>
+> <span class="answer-sentence">4. Stent and stone removal <a class="citation" href="#evidence-2.7" data-evidence="evidence-2.7" aria-label="Note sentence 7">[7]</a></span><br>
 > <span class="answer-sentence">5. Whether medicine alone would have worked (no supporting IDs)</span>
 >
 > <p class="example-source" id="medlineplus-007479"><a href="https://medlineplus.gov/ency/article/007479.htm">[007479] MedlinePlus — ERCP</a> explains how doctors use this procedure to remove stones or drain a blocked bile duct.</p>
-
-<p id="example-case-2" style="margin-bottom: 1em;"><strong><em>Example Case #2</em></strong></p>
-> <div style="margin-bottom:0.5em;"><strong><em>Patient Question</em></strong></div>
-> I just wrote about my dad given multiple shots of lasciks after he was already so swelled his shin looked like it would burst open.
-> Why would they give him so much.
-> He was on oxygen and they took him off of the higher flow rate.
-
-> <div style="margin-bottom:0.5em;"><strong><em>Clinical Note Excerpt</em></strong> (sentences numbered for grounding)</div>
-> <span id="evidence-2.1">**1:** Acute diastolic heart failure: Pt developed signs and symptoms of volume overload with shortness of breath, increased oxygen requirement and lower extremity edema.</span>
-> **2:** Echo showed preserved EF, no WMA and worsening AI.
-> **3:** CHF most likely secondary to worsening valvular disease.
-> <span id="evidence-2.4">**4:** He was diuresed with lasix IV, intermittently on lasix gtt then transitioned to PO torsemide with improvement in symptoms, although remained on a small amount of supplemental oxygen for comfort.</span>
-> <p style="margin-top: 0.5em;"></p>
-> <span id="evidence-2.5">**5:** Respiratory failure: The patient was intubated for lethargy and acidosis initially and was given 8 L on his presentation to help maintain his BP's.</span>
-> <span id="evidence-2.6">**6:** This undoubtedly contributed to his continued hypoxemic respiratory failure.</span>
-> **7:** He was advanced to pressure support with stable ventilation and oxygenation.
-> **8:** On transfer to the CCU patient was still intubated but off pressors.
-> **9:** Patient was extubated successfully.
-> **10:** He was reintubated transiently for 48 hours for urgent TEE and subsequently extubated without adverse effect or complication.
-
-> <details class="candidate-articles" markdown="1">
-> <summary><strong>Candidate MedlinePlus Articles (10)</strong></summary>
->
-> | Article | ID |
-> | --- | --- |
-> | [Breathing Problems](https://medlineplus.gov/breathingproblems.html) | `breathingproblems` |
-> | [Edema](https://medlineplus.gov/edema.html) | `edema` |
-> | [Fluid and Electrolyte Balance](https://medlineplus.gov/fluidandelectrolytebalance.html) | `fluidandelectrolytebalance` |
-> | [Furosemide Injection](https://medlineplus.gov/druginfo/meds/a616046.html) | `a616046` |
-> | [Heart Failure](https://medlineplus.gov/heartfailure.html) | `heartfailure` |
-> | [Heart Valve Diseases](https://medlineplus.gov/heartvalvediseases.html) | `heartvalvediseases` |
-> | [Oxygen Therapy](https://medlineplus.gov/oxygentherapy.html) | `oxygentherapy` |
-> | [Pulse Oximetry](https://medlineplus.gov/lab-tests/pulse-oximetry/) | `pulse-oximetry` |
-> | [Spironolactone](https://medlineplus.gov/druginfo/meds/a682627.html) | `a682627` |
-> | [Torsemide](https://medlineplus.gov/druginfo/meds/a601212.html) | `a601212` |
->
-> </details>
-
-> <div style="margin-bottom:0.5em;"><strong><em>Lay Answer (Subtask 1)</em></strong></div>
-> Your dad’s heart failure caused fluid to build up, leaving his legs swollen and making it hard to breathe.
-> His team gave him Lasix through a vein to remove the extra fluid.
-> Lasix helps the kidneys remove extra salt and water through the urine.
-> As his symptoms improved, he needed only a small amount of oxygen for comfort.
-> The note doesn’t say why he received that exact dose.
->
-> **Evidence Identification (Subtask 2)**<br>
-> Note sentence IDs `1`, `4` · MedlinePlus ID `a616046`
->
-> **Evidence Alignment (Subtask 3)**<br>
-> <span class="answer-sentence">1. Fluid buildup <a class="citation" href="#evidence-2.1" data-evidence="evidence-2.1" aria-label="Note sentence 1">[1]</a></span><br>
-> <span class="answer-sentence">2. Treatment with Lasix <a class="citation" href="#evidence-2.4" data-evidence="evidence-2.4" aria-label="Note sentence 4">[4]</a></span><br>
-> <span class="answer-sentence">3. How Lasix works <a class="citation" href="#medlineplus-a616046" data-evidence="medlineplus-a616046" aria-label="MedlinePlus article a616046">[a616046]</a></span><br>
-> <span class="answer-sentence">4. Oxygen use <a class="citation" href="#evidence-2.4" data-evidence="evidence-2.4" aria-label="Note sentence 4">[4]</a></span><br>
-> <span class="answer-sentence">5. Reason for the exact dose (no supporting IDs)</span>
->
-> <p class="example-source" id="medlineplus-a616046"><a href="https://medlineplus.gov/druginfo/meds/a616046.html">[a616046] MedlinePlus — Furosemide Injection</a> explains how furosemide (Lasix) helps the body get rid of extra fluid and why it may be given by injection.</p>
 
 ## Subtask 1: Lay Answer Generation
 
@@ -173,26 +152,26 @@ This subtask evaluates a system’s ability to **generate a relevant, clinically
 * **Expected output:**
   * The lay answer as plain text, without citations to the note sentence IDs or MedlinePlus IDs.
 
-<p style="margin-bottom: 1em;"><strong><em>Example – Lasix and oxygen (Case #2)</em></strong></p>
+<p style="margin-bottom: 1em;"><strong><em>Example – ERCP for a blocked bile duct (Case #2)</em></strong></p>
 
 > **Input – Patient Question and Clinical Note Excerpt**<br>
-> The question in [Example Case #2](#example-case-2) asks why the patient received repeated doses of Lasix when his legs were already swollen and why his oxygen flow was reduced.
+> In [Example Case #2](#example-case-2), the patient asks whether medicine could have cleared the sludge from the bile duct and whether ERCP was the only option. The note describes why doctors placed a stent and what they found when they checked it again.
 
 > **Target output – Lay Answer**<br>
-> Your dad’s heart failure caused fluid to build up, leaving his legs swollen and making it hard to breathe.
-> His team gave him Lasix through a vein to remove the extra fluid.
-> Lasix helps the kidneys remove extra salt and water through the urine.
-> As his symptoms improved, he needed only a small amount of oxygen for comfort.
-> The note doesn’t say why he received that exact dose.
+> During your first ERCP, doctors placed a small tube called a stent to drain bile because stones and sludge blocked your bile duct.
+> ERCP lets doctors reach the bile duct through the mouth and treat blockages.
+> When your liver blood tests kept rising, doctors checked again and found the stent blocked.
+> They removed the stent and several stones.
+> The note doesn’t say whether medicine alone would have worked.
 
 > **Sample System Response – too technical**<br>
-> “He was diuresed for volume overload and continued on supplemental oxygen.” This response leaves the term “diuresed” unexplained and does not address why the patient needed less oxygen.
+> “You underwent ERCP for biliary obstruction and a repeat procedure for stent occlusion.” This response leaves “biliary obstruction” and “stent occlusion” unexplained and misses the patient’s question about whether medicine alone could have worked.
 
 ### More details
 
 * The generated answer should be limited to **75 words**, or roughly five sentences. This guideline draws on baseline experiments and prior research on answer length and context[^linetal2003]<sup>,</sup>[^jeonetal2006].
-* Systems should explain unfamiliar terms in context. For example, “diuresed with lasix IV” becomes “given Lasix through a vein to help remove extra fluid.”
-* The clinical note is the source for facts about the patient’s symptoms and care. The candidate articles provide general medical information, such as how Lasix works.
+* Systems should explain unfamiliar terms in context. For example, the answer introduces a stent as “a small tube called a stent” and explains why doctors placed it.
+* The clinical note describes the patient’s care, including why doctors repeated the procedure. The candidate articles provide general medical information, such as how ERCP lets doctors reach the bile duct.
 * If the note answers only part of the question, the answer should acknowledge the missing information and **avoid speculation**.
 * Teams may use additional public or non-public data for system development and should describe that data and its use in their system description papers. During testing, systems should generate each answer using only the supplied inputs.
 
@@ -208,10 +187,10 @@ This subtask evaluates a system’s ability to **identify the evidence needed to
 * **Expected output:**
   * Two sets of IDs for each case, one for the identified note sentences and one for the identified MedlinePlus articles.
 
-<p style="margin-bottom: 1em;"><strong><em>Example – ERCP for a blocked bile duct (Case #1)</em></strong></p>
+<p style="margin-bottom: 1em;"><strong><em>Example – ERCP for a blocked bile duct (Case #2)</em></strong></p>
 
 > **Input – Patient Question and Clinical Note Excerpt**<br>
-> In [Example Case #1](#example-case-1), the patient asks whether medicine could have cleared the blockage and why ERCP was used.
+> In [Example Case #2](#example-case-2), the patient asks whether medicine could have cleared the blockage and why ERCP was used.
 
 > **Target output – Clinical Note Sentences**<br>
 > Note sentences **1, 5, 6, and 7** describe why the stent was placed, why the team repeated the procedure, what they found, and what they removed.
@@ -237,20 +216,20 @@ This subtask evaluates a system’s ability to **link each sentence of a supplie
 * **Expected output:**
   * For each answer sentence, a list of supporting note sentence IDs and a list of supporting MedlinePlus IDs. Either or both lists may be empty.
 
-<p style="margin-bottom: 1em;"><strong><em>Example – Aligning the ERCP answer (Case #1)</em></strong></p>
+<p style="margin-bottom: 1em;"><strong><em>Example – Aligning the ERCP answer (Case #2)</em></strong></p>
 
-The first column shows the numbered reference lay answer supplied to teams. The other columns show the expected links for [Example Case #1](#example-case-1).
+The first column shows the numbered reference lay answer supplied to teams. The other columns show the expected links for [Example Case #2](#example-case-2).
 
 | Reference answer sentence | Supporting note sentence IDs | Supporting MedlinePlus article IDs |
 | --- | --- | --- |
-| 1. During your first ERCP, doctors placed a small tube called a stent to drain bile because stones and sludge blocked your bile duct. | [1](#evidence-1.1) | None |
+| 1. During your first ERCP, doctors placed a small tube called a stent to drain bile because stones and sludge blocked your bile duct. | [1](#evidence-2.1) | None |
 | 2. ERCP lets doctors reach the bile duct through the mouth and treat blockages. | None | [007479](#medlineplus-007479) |
-| 3. When your liver blood tests kept rising, doctors checked again and found the stent blocked. | [5](#evidence-1.5), [6](#evidence-1.6) | None |
-| 4. They removed the stent and several stones. | [7](#evidence-1.7) | None |
+| 3. When your liver blood tests kept rising, doctors checked again and found the stent blocked. | [5](#evidence-2.5), [6](#evidence-2.6) | None |
+| 4. They removed the stent and several stones. | [7](#evidence-2.7) | None |
 | 5. The note doesn’t say whether medicine alone would have worked. | None | None |
 
 > **Why does answer sentence 3 need two links?**<br>
-> The first part, “When your liver blood tests kept rising,” comes from [note sentence 5](#evidence-1.5). The finding that the stent was blocked comes from [note sentence 6](#evidence-1.6). The correct note IDs are `["5", "6"]`. A prediction of `["6"]` alone misses why the doctors checked again.
+> The first part, “When your liver blood tests kept rising,” comes from [note sentence 5](#evidence-2.5). The finding that the stent was blocked comes from [note sentence 6](#evidence-2.6). The correct note IDs are `["5", "6"]`. A prediction of `["6"]` alone misses why the doctors checked again.
 
 ### More details
 
@@ -378,7 +357,7 @@ submission.zip
 
 ### Proposed formats by subtask
 
-The examples below use [Example Case #2](#example-case-2).
+The examples below use [Example Case #1](#example-case-1).
 
 #### Subtask 1: Lay Answer Generation
 
@@ -387,7 +366,7 @@ The prediction is a **single string** containing only the lay answer. It must co
 ```json
 [
   {
-    "case_id": "2",
+    "case_id": "1",
     "prediction": "Your dad’s heart failure caused fluid to build up, leaving his legs swollen and making it hard to breathe. His team gave him Lasix through a vein to remove the extra fluid. Lasix helps the kidneys remove extra salt and water through the urine. As his symptoms improved, he needed only a small amount of oxygen for comfort. The note doesn’t say why he received that exact dose."
   }
 ]
@@ -400,7 +379,7 @@ Each prediction contains **two arrays of strings**. `note_sentence_id` lists the
 ```json
 [
   {
-    "case_id": "2",
+    "case_id": "1",
     "prediction": {
       "note_sentence_id": ["1", "4"],
       "medlineplus_id": ["a616046"]
@@ -416,7 +395,7 @@ Each prediction contains **one entry for every sentence** of the supplied refere
 ```json
 [
   {
-    "case_id": "2",
+    "case_id": "1",
     "prediction": [
       {"answer_id": "1", "note_sentence_id": ["1"], "medlineplus_id": []},
       {"answer_id": "2", "note_sentence_id": ["4"], "medlineplus_id": []},
